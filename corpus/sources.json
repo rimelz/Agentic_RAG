@@ -1,0 +1,42 @@
+[
+  {
+    "file": "charles_ponzi.pdf",
+    "title": "Charles Ponzi",
+    "publisher": "Wikipédia (français)",
+    "license": "CC BY-SA 4.0",
+    "url": "https://fr.wikipedia.org/w/index.php?title=Charles_Ponzi&oldid=239923791",
+    "download_url": "https://fr.wikipedia.org/api/rest_v1/page/pdf/Charles_Ponzi"
+  },
+  {
+    "file": "bernard_madoff.pdf",
+    "title": "Bernard Madoff",
+    "publisher": "Wikipédia (français)",
+    "license": "CC BY-SA 4.0",
+    "url": "https://fr.wikipedia.org/w/index.php?title=Bernard_Madoff&oldid=242244802",
+    "download_url": "https://fr.wikipedia.org/api/rest_v1/page/pdf/Bernard_Madoff"
+  },
+  {
+    "file": "onecoin.pdf",
+    "title": "OneCoin",
+    "publisher": "Wikipédia (français)",
+    "license": "CC BY-SA 4.0",
+    "url": "https://fr.wikipedia.org/w/index.php?title=OneCoin&oldid=242042229",
+    "download_url": "https://fr.wikipedia.org/api/rest_v1/page/pdf/OneCoin"
+  },
+  {
+    "file": "hameconnage.pdf",
+    "title": "L'hameçonnage (phishing)",
+    "publisher": "Cybermalveillance.gouv.fr",
+    "license": "Licence Ouverte 2.0 (Etalab)",
+    "url": "https://www.cybermalveillance.gouv.fr/medias/2026/02/260129_FicheReflexe_Hameconnage.pdf",
+    "download_url": "https://www.cybermalveillance.gouv.fr/medias/2026/02/260129_FicheReflexe_Hameconnage.pdf"
+  },
+  {
+    "file": "faux_conseiller_bancaire.pdf",
+    "title": "Fraude au faux conseiller bancaire",
+    "publisher": "Cybermalveillance.gouv.fr",
+    "license": "Licence Ouverte 2.0 (Etalab)",
+    "url": "https://www.cybermalveillance.gouv.fr/medias/2023/01/240208_FicheReflexe_FraudeFauxConseillerBancaire.pdf",
+    "download_url": "https://www.cybermalveillance.gouv.fr/medias/2023/01/240208_FicheReflexe_FraudeFauxConseillerBancaire.pdf"
+  }
+]

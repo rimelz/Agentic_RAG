@@ -1,0 +1,8 @@
+.venv/
+.env
+index/
+__pycache__/
+*.pyc
+.pytest_cache/
+Guide_oral*
+base_sql/arnaques.db-journal
