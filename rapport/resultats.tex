@@ -1,0 +1,121 @@
+\section{Tests fonctionnels}
+Chaque scénario est joué avec les vrais modèles. Un test réussit si les bons agents ont agi, si le statut est le bon et si les faits attendus sont dans la réponse.
+\begin{table}[H]\centering\small
+\input{tests}
+\caption{Résultats des tests fonctionnels.}
+\end{table}
+
+\subsection{Défauts trouvés et corrigés}
+Les premières exécutions ont échoué sur quatre cas. Nous avons corrigé le système, puis rejoué les tests.
+
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+Test & Défaut constaté & Correction \\ \midrule
+F4 & Bonne information, mauvais numéro de source : Reflection la faisait supprimer & Reflection voit toutes les sources trouvées et indique le bon numéro \\
+F5 & Une ancienne valeur du Web mise en avant & Le Web Agent donne la valeur la plus récente \\
+F9 & Abandon sans essayer la base SQL & Toutes les sources utiles sont essayées avant d'abandonner \\
+F11 & Score et signaux absents de la réponse & Ils sont demandés dans la description de l'agent \\ \bottomrule
+\end{tabularx}
+
+Pour F5, le critère du test a aussi été élargi : il refusait l'écriture « 5 M \$ » et n'acceptait que « 5 millions ».
+
+\section{Classic RAG contre Agentic RAG}
+\subsection{Protocole}
+Douze questions : six sur les documents, puis deux SQL, deux Web et deux combinées. Toutes les réponses sont notées de la même façon.
+\begin{itemize}
+\item \textbf{Exactitude} : part des faits attendus trouvés dans la réponse. Le calcul se fait sans LLM.
+\item \textbf{Pertinence et hallucinations} : notées par un LLM juge (\code{gpt-6-luna}), qu'aucun agent n'utilise. Les réponses sont anonymes et mélangées.
+\item \textbf{Coût} : temps, tokens et appels au LLM. L'attente due au quota gratuit n'est pas comptée.
+\item \textbf{Modèles} : le quota de Groq (100 appels par jour) ne suffit pas. Toute l'évaluation passe donc par Aqua, avec les mêmes modèles pour tous les systèmes : \code{gpt-oss} pour décider, rédiger et chercher, \code{deepseek-v4.1-flash} pour Reflection.
+\end{itemize}
+
+\subsection{Sources identiques}
+Les deux systèmes n'ont ici que les documents. La comparaison isole donc l'effet de l'approche agentique.
+\begin{table}[H]\centering\small
+\input{sources_identiques}
+\caption{Questions sur les documents, mêmes sources pour les deux systèmes.}
+\end{table}
+
+\subsection{Valeur ajoutée de SQL et du Web}
+\begin{table}[H]\centering\small
+\input{toutes_sources}
+\caption{Ensemble des douze questions.}
+\end{table}
+\begin{figure}[H]\centering
+\includegraphics[width=.8\linewidth]{exactitude.png}
+\caption{Exactitude par type de question.}
+\end{figure}
+\begin{figure}[H]\centering
+\includegraphics[width=.85\linewidth]{cout.png}
+\caption{Coût moyen d'une question.}
+\end{figure}
+\begin{table}[H]\centering\small
+\input{par_question}
+\caption{Exactitude de chaque question.}
+\end{table}
+
+\subsection{Analyse critique}
+\textbf{À sources identiques, l'approche agentique ne gagne pas toujours.} Le Classic RAG obtient 89~\% et le Multi-Agent 83~\%. Deux questions font la différence.
+\begin{itemize}
+\item Q4 demande trois peines à la fois. Le Classic RAG ne fait qu'une recherche et trouve un fait sur trois. Le Multi-Agent en fait plusieurs et trouve tout.
+\item Q6 demande une information introuvable. Aucun système n'invente de réponse, mais les systèmes agentiques répondent « hors périmètre » au lieu de « introuvable ». Notre barème, fixé avant, leur donne 0.
+\end{itemize}
+Pour une question simple sur les documents, le Classic RAG suffit : même réponse, 4 fois plus vite et avec 5 fois moins de tokens.
+
+\textbf{SQL et le Web apportent le vrai gain.} Sur ces quatre questions, le Classic RAG obtient 0~\% et les deux systèmes agentiques 100~\%. Le gain vient des nouvelles sources, et de l'agent qui choisit la bonne.
+
+\textbf{Les questions combinées séparent les deux architectures.} Le Multi-Agent obtient 88~\%, le Single Agent 50~\%. Sur Q12, qui demande trois sources, le Single Agent abandonne sans essayer la base SQL.
+
+\textbf{Le Multi-Agent a un coût.} Il prend 22~s par question, contre 14~s pour le Single Agent et 3~s pour le Classic RAG. Il utilise presque 6 fois plus de tokens que le Classic RAG.
+
+\textbf{Il produit aussi plus d'hallucinations} : 6 affirmations sans source sur 12 réponses, contre 1 pour le Single Agent et 3 pour le Classic RAG. L'Orchestrator lit des comptes rendus et non les passages, donc un détail peut perdre sa bonne source. Sur Q11, Reflection a refusé la réponse et l'interface affiche alors un avertissement. Sur Q2 et Q5, elle ne l'a pas vu.
+
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Besoin & Système conseillé \\ \midrule
+Question simple sur les documents & Classic RAG : rapide et économique \\
+Une donnée SQL ou un fait du Web & Single Agent : même exactitude que le Multi-Agent, moins cher \\
+Question qui combine plusieurs sources & Multi-Agent : le plus complet \\ \bottomrule
+\end{tabularx}
+
+\section{Travaux supplémentaires}\label{sec:bonus}
+\subsection{Serveur MCP}
+\code{serveur\_mcp.py} expose les quatre outils avec le protocole MCP. Un client compatible peut les utiliser sans connaître notre code. Un test automatique ouvre une session et appelle un outil.
+
+\subsection{Analyst Agent}
+\begin{itemize}
+\item \textbf{Rôle.} Évaluer le risque d'un message suspect copié par l'utilisateur.
+\item \textbf{Pertinence.} Aucune des trois sources ne répond à « ce SMS est-il une arnaque ? ». Il faut analyser le message lui-même.
+\item \textbf{Valeur ajoutée.} Le score vient de règles fixes : urgence, lien suspect, demande de données. Il est donc reproductible et chaque signal est expliqué.
+\end{itemize}
+
+\subsection{Architecture alternative : Single Agent}
+Un seul agent dispose directement des trois outils. Le reste du graphe est identique, ce qui rend la comparaison équitable.
+
+\begin{tabularx}{\linewidth}{@{}lXX@{}}
+\toprule
+ & Single Agent & Multi-Agent \\ \midrule
+Points forts & Plus rapide, moins de tokens, moins d'hallucinations & Meilleur sur les questions combinées, facile à étendre \\
+Points faibles & Peut oublier une source & Plus lent, un détail peut perdre sa source \\
+Exactitude & 81~\% & 88~\% \\ \bottomrule
+\end{tabularx}
+
+L'écart de 7 points vient surtout de Q12. Nous gardons le Multi-Agent, car notre objectif est de combiner les sources.
+
+\section{Conclusion}
+Le système choisit ses sources, les combine, vérifie ses réponses et montre chaque étape. Sur nos douze questions, l'exactitude passe de 49~\% à 88~\%, grâce surtout à SQL et au Web. En échange, une réponse est plus lente et plus chère.
+\subsection{Limites}
+\begin{itemize}
+\item Douze questions, dont deux seulement pour SQL, Web et Combinée, et une seule exécution : les écarts faibles ne sont pas significatifs.
+\item Le juge est un LLM : d'un essai à l'autre, ses notes varient d'environ un point.
+\item Reflection réduit les erreurs sans les supprimer. Pendant le développement, une réponse a confondu millions et milliards et a été validée. Nous avons renommé la colonne et précisé les consignes.
+\item Les quotas gratuits limitent l'usage : 100 appels par jour et par modèle chez Groq, 10 par minute chez Aqua.
+\end{itemize}
+\subsection{Perspectives}
+\begin{itemize}
+\item Exécuter les agents en parallèle pour réduire le temps de réponse.
+\item Diriger les questions simples vers le Classic RAG pour réduire le coût.
+\item Transmettre à l'Orchestrator les passages cités, pour limiter les erreurs de source.
+\item Lire les pages Web entières, et pas seulement les extraits.
+\item Évaluer aussi avec les modèles de Groq, utilisés par défaut dans l'application.
+\end{itemize}

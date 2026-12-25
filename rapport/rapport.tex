@@ -1,0 +1,164 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\usepackage[french]{babel}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{booktabs,tabularx,graphicx,float,xcolor,enumitem,caption,microtype}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,shapes.geometric}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../docs/}}
+\definecolor{vert}{HTML}{0B6B57}
+\definecolor{vertclair}{HTML}{E2F1EC}
+\definecolor{violet}{HTML}{6D4AA8}
+\definecolor{violetclair}{HTML}{EFEAF7}
+\definecolor{gris}{HTML}{F1F5F4}
+\setlist{nosep,leftmargin=1.4em}
+\setlength{\parskip}{.5em}\setlength{\parindent}{0pt}
+\captionsetup{font=small,labelfont=bf}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\tikzset{
+  boite/.style={draw=vert,fill=vertclair,rounded corners=3pt,align=center,minimum height=9mm,minimum width=26mm,font=\small},
+  agent/.style={boite,draw=violet,fill=violetclair},
+  donnee/.style={draw=black!35,fill=gris,rounded corners=3pt,align=center,minimum height=8mm,minimum width=26mm,font=\footnotesize},
+  fl/.style={-{Stealth[length=2.2mm]},thick,draw=black!65},
+  lien/.style={densely dashed,draw=black!45},
+}
+\begin{document}
+
+\begin{titlepage}
+\centering\vspace*{3cm}
+{\large Module Prompt Engineering \& Agentic IA\par}
+{5\textsuperscript{ème} année Génie Informatique DS \quad 2026/2027\par}
+\vspace{2.5cm}
+{\color{vert}\Huge\bfseries Arnaquoscope\par}\vspace{.5cm}
+{\LARGE Assistant Agentic RAG multi-sources\\[.2cm] sur les arnaques financières\par}
+\vspace{2.5cm}
+{\large Réalisé par\\[.2cm]\textbf{Mohamed Aziz Mansour}\\\textbf{Rimel Zouari}\par}\vspace{1cm}
+{\large Enseignante\\[.2cm]\textbf{Dr Ing Rihab Laajili}\par}
+\vfill
+{\url{https://github.com/rimelz/Agentic_RAG}\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Problématique}
+Le projet précédent répondait à partir de cinq PDF : une recherche, puis une génération. Ce RAG classique a trois limites.
+\begin{itemize}
+\item \textbf{Une seule source.} Il ne sait ni calculer un total, ni trouver un fait récent.
+\item \textbf{Une seule tentative.} Si la recherche échoue, il ne reformule pas.
+\item \textbf{Aucun contrôle.} Personne ne relit la réponse avant l'utilisateur.
+\end{itemize}
+L'objectif est un système qui choisit lui-même où chercher, combine plusieurs sources, vérifie sa réponse et montre chaque étape.
+
+\section{Architecture}
+\subsection{Schéma}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+% Première ligne : le trajet d'une question. L'axe x = 0 est le centre de la figure.
+\node[boite] (o) at (0,0) [minimum width=30mm,fill=vert,text=white] {\textbf{Orchestrator}};
+\node[boite,minimum width=22mm] (g) at (-3.5,0) {Guardrails};
+\node[boite,minimum width=20mm] (q) at (-6.4,0) {Question};
+\node[boite,minimum width=22mm] (r) at (3.5,0) {Reflection};
+\node[boite,minimum width=20mm] (f) at (6.4,0) {Final\\Answer};
+\foreach \n/\x/\t/\d in {d/-5.1/Documents/{Chroma, 5 PDF},s/-1.7/SQL/{SQLite, 3 tables},w/1.7/Web/DuckDuckGo,a/5.1/Analyst/Risk Rules} {
+  \node[agent] (\n) at (\x,-2.6) {\t\\Agent};
+  \node[donnee] (\n\n) at (\x,-4.2) {\d};
+  \draw[lien] (\n)--(\n\n);
+}
+\draw[fl] (q)--(g); \draw[fl] (g)--(o); \draw[fl] (o)--(r); \draw[fl] (r)--(f);
+\draw[fl] (r) to[bend right=42] node[above,font=\footnotesize]{revise} (o);
+\draw[fl] (g) to[bend left=38] node[above,font=\footnotesize]{blocked} (f);
+\foreach \n/\dx in {d/-9,s/-3,w/3,a/9} \draw[{Stealth[length=2.2mm]}-{Stealth[length=2.2mm]},thick,draw=black!65] ([xshift=\dx mm]o.south)--(\n.north);
+\end{tikzpicture}
+\caption{Architecture Multi-Agent. Les flèches doubles sont une délégation suivie d'un compte rendu.}
+\end{figure}
+
+\subsection{Justification}
+Nous avons retenu l'\textbf{architecture 2, Multi-Agent}, pour trois raisons.
+\begin{itemize}
+\item \textbf{Spécialisation.} Chaque agent a une consigne courte et un seul outil. Le SQL Agent connaît le schéma, l'Orchestrator n'en a pas besoin.
+\item \textbf{Contexte réduit.} L'Orchestrator lit des comptes rendus, pas tous les passages bruts.
+\item \textbf{Évolutivité.} Ajouter un agent revient à ajouter une entrée au dictionnaire \code{SPECIALISTES}.
+\end{itemize}
+L'architecture 1 est aussi disponible (section~\ref{sec:bonus}). Les deux partagent le même graphe : seuls les nœuds de recherche changent.
+
+\subsection{Déroulement d'une question}
+\begin{enumerate}
+\item Le nœud \textbf{Guardrails} contrôle la question et peut la bloquer.
+\item L'\textbf{Orchestrator} (LLM) choisit un ou plusieurs agents et leur écrit une mission.
+\item Chaque \textbf{Specialized Agent} appelle son outil, reformule si le résultat est insuffisant, puis rend compte.
+\item L'Orchestrator relance une recherche ou rédige la réponse avec ses citations.
+\item Le nœud \textbf{Reflection} compare la réponse aux sources. S'il la refuse, l'Orchestrator la corrige.
+\end{enumerate}
+
+\subsection{Choix techniques}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Besoin & Choix et raison \\ \midrule
+Orchestration & LangGraph : graphe d'états explicite, boucles contrôlées, mémoire intégrée \\
+Outils, messages & LangChain : \code{@tool}, \code{bind\_tools}, sorties structurées \\
+LLM principal & \code{gpt-oss-120b} (Groq) : décide et rédige \\
+LLM des Specialized Agents & \code{gpt-oss-20b} (Groq) : un seul outil à utiliser, tâche plus simple \\
+LLM de Reflection & \code{qwen3.8-27b} (Groq) : autre famille, il ne partage pas les mêmes erreurs \\
+Backup & Aqua : second fournisseur, utilisé quand le quota Groq est épuisé \\
+Documents & Chroma et \code{multilingual-e5-small}, repris du projet précédent \\
+SQL & SQLite : un fichier, aucun serveur, lecture seule contrôlable \\
+Web & DuckDuckGo (\code{ddgs}) : sans clé d'API \\
+Interface & FastAPI, HTML, CSS et JavaScript \\ \bottomrule
+\end{tabularx}
+
+\section{Agents et outils}
+\begin{tabularx}{\linewidth}{@{}lXl@{}}
+\toprule
+Agent & Rôle & Tool \\ \midrule
+Orchestrator & Choisit les agents, combine leurs résultats, rédige & Delegation \\
+Documents Agent & Récit des affaires, mécanismes, conseils aux victimes & \code{rechercher\_documents} \\
+SQL Agent & Montants, peines, totaux, classements & \code{interroger\_base} \\
+Web Agent & Actualité et affaires absentes des autres sources & \code{rechercher\_web} \\
+Analyst Agent (bonus) & Risque d'un message suspect & \code{analyser\_message} \\
+Reflection & Vérifie la réponse avant l'envoi & Aucun \\ \bottomrule
+\end{tabularx}
+
+\subsection{Documents}
+Le retriever du projet précédent est inchangé : 5 PDF, chunks de 900 caractères, Top-5 par similarité cosinus. Il est seulement exposé comme outil.
+
+\subsection{Base SQL}
+\begin{figure}[H]\centering
+\begin{tikzpicture}[table/.style={draw=vert,rounded corners=2pt,align=left,font=\footnotesize,inner sep=5pt}]
+\node[table] (t) {\textbf{types\_arnaque} (3 lignes)\\ \underline{id}\\ nom\\ description};
+\node[table,right=13mm of t] (a) {\textbf{affaires} (9 lignes)\\ \underline{id}\\ \emph{type\_id}\\ nom, annee\_effondrement\\ montant\_millions\_usd\\ victimes\\ source\_url};
+\node[table,right=13mm of a] (c) {\textbf{condamnations} (19 lignes)\\ \underline{id}\\ \emph{affaire\_id}\\ personne, role\\ annee, peine\_mois\\ source\_url};
+\draw[thick] (t)--node[above,font=\footnotesize]{1 \quad n}(a);
+\draw[thick] (a)--node[above,font=\footnotesize]{1 \quad n}(c);
+\end{tikzpicture}
+\caption{Schéma relationnel. Clés primaires soulignées, clés étrangères en italique.}
+\end{figure}
+Les données sont réelles et chaque affaire ou condamnation porte l'adresse de sa source. Le LLM écrit la requête à partir du schéma. La lecture seule repose sur SQLite, pas sur la consigne : fichier ouvert en mode \code{ro}, puis \code{set\_authorizer} qui refuse toute action autre que la lecture. Une requête est limitée à 3 secondes et 30 lignes.
+
+\subsection{Web}
+L'outil renvoie cinq résultats avec titre, extrait et adresse. Chaque page citée est cliquable dans l'interface.
+
+\subsection{Mécanismes transversaux}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Exigence & Réalisation \\ \midrule
+State & \code{Etat} : question, historique, travail en cours, compteurs, statut \\
+Memory & \code{InMemorySaver} : une discussion par \code{thread\_id}, six derniers messages relus \\
+Query rewriting & Déclenché par « AUCUN RÉSULTAT » ; une deuxième recherche est imposée avant tout abandon \\
+Reflection & Contrôle des citations par le code, puis relecture par un LLM ; une correction au plus \\
+Error handling & Une erreur d'outil devient une observation que l'agent peut corriger \\
+Iteration limits & 4 tours pour l'Orchestrator, 3 par Specialized Agent, 25 étapes au total \\
+Guardrails & Règles locales, Prompt Guard, périmètre, filtrage des pages Web, retrait des citations inexistantes \\
+Tracing & Chaque action, observation et source est affichée et enregistrée \\ \bottomrule
+\end{tabularx}
+
+\subsection{Interface}
+\begin{figure}[H]\centering
+\includegraphics[width=.92\linewidth]{interface.png}
+\caption{Réponse citée. Les étapes, les sources et le coût sont consultables sous chaque question.}
+\end{figure}
+
+\input{resultats}
+
+\end{document}
