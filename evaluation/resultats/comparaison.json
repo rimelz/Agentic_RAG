@@ -1,0 +1,3353 @@
+[
+ {
+  "id": "Q1",
+  "categorie": "Documents",
+  "systeme": "classique",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "Il promettait à ses investisseurs un intérêt de 50 % en 90 jours [1].",
+  "statut": "repondu",
+  "verifiee": false,
+  "sources": [
+   {
+    "numero": 1,
+    "type": "document",
+    "titre": "Charles Ponzi",
+    "detail": "p. 2, Grande fraude de 1919",
+    "contenu": "À sa sortie de prison, Charles Ponzi retourne à Boston où il organise alors la grande fraude qui portera plus tard son nom, le système de Ponzi, un système pyramidal dont l'envergure dépassera largement celle de la Banca Zarossi. Il promettait à l'investisseur un intérêt de 50 % en 90 jours. Les profits étaient censés provenir d'une spéculation sur les coupons-réponses internationaux (International postal reply coupons). La rapidité de la croissance de la bulle ainsi produite n'aura d'égale que la déconfiture des investisseurs lorsque celle-ci éclatera en août 1920. Environ 40 000 personnes avaient investi 15 millions de dollars, dont seulement un tiers leur fut redistribué.",
+    "lien": "/corpus/charles_ponzi.pdf#page=2"
+   }
+  ],
+  "mesures": {
+   "duree": 6.95,
+   "attente": 10.5,
+   "appels_llm": 1,
+   "tokens_entree": 1230,
+   "tokens_sortie": 125
+  },
+  "question": "Quel rendement Charles Ponzi promettait-il à ses investisseurs ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Classic RAG",
+    "action": "Recherche dans les documents",
+    "detail": "5 chunks"
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q1",
+  "categorie": "Documents",
+  "systeme": "multi_documents",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "Charles Ponzi promettait à ses investisseurs un rendement de **50 % en 90 jours**[1].",
+  "statut": "repondu",
+  "verifiee": true,
+  "sources": [
+   {
+    "numero": 1,
+    "type": "document",
+    "titre": "Charles Ponzi",
+    "detail": "p. 2, Grande fraude de 1919",
+    "contenu": "À sa sortie de prison, Charles Ponzi retourne à Boston où il organise alors la grande fraude qui portera plus tard son nom, le système de Ponzi, un système pyramidal dont l'envergure dépassera largement celle de la Banca Zarossi. Il promettait à l'investisseur un intérêt de 50 % en 90 jours. Les profits étaient censés provenir d'une spéculation sur les coupons-réponses internationaux (International postal reply coupons). La rapidité de la croissance de la bulle ainsi produite n'aura d'égale que la déconfiture des investisseurs lorsque celle-ci éclatera en août 1920. Environ 40 000 personnes avaient investi 15 millions de dollars, dont seulement un tiers leur fut redistribué.",
+    "lien": "/corpus/charles_ponzi.pdf#page=2"
+   }
+  ],
+  "mesures": {
+   "duree": 9.74,
+   "attente": 0.0,
+   "appels_llm": 6,
+   "tokens_entree": 4396,
+   "tokens_sortie": 418
+  },
+  "question": "Quel rendement Charles Ponzi promettait-il à ses investisseurs ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Choisit ses recherches",
+    "detail": "Documents Agent"
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Délègue à Documents Agent",
+    "detail": "Quel rendement Charles Ponzi promettait-il à ses investisseurs ?"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Appelle rechercher_documents",
+    "detail": "rendement promis Charles Ponzi investisseurs"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "5 résultat(s)",
+    "detail": "Charles Ponzi ; Bernard Madoff"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Rend compte",
+    "detail": "Charles Ponzi promettait à ses investisseurs un rendement de **50 % en 90 jours**[1]."
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Réponse validée",
+    "detail": ""
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q1",
+  "categorie": "Documents",
+  "systeme": "multi",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "Charles Ponzi promettait à ses investisseurs un rendement de **50 % en 90 jours** [2].",
+  "statut": "repondu",
+  "verifiee": true,
+  "sources": [
+   {
+    "numero": 2,
+    "type": "document",
+    "titre": "Charles Ponzi",
+    "detail": "p. 2, Grande fraude de 1919",
+    "contenu": "À sa sortie de prison, Charles Ponzi retourne à Boston où il organise alors la grande fraude qui portera plus tard son nom, le système de Ponzi, un système pyramidal dont l'envergure dépassera largement celle de la Banca Zarossi. Il promettait à l'investisseur un intérêt de 50 % en 90 jours. Les profits étaient censés provenir d'une spéculation sur les coupons-réponses internationaux (International postal reply coupons). La rapidité de la croissance de la bulle ainsi produite n'aura d'égale que la déconfiture des investisseurs lorsque celle-ci éclatera en août 1920. Environ 40 000 personnes avaient investi 15 millions de dollars, dont seulement un tiers leur fut redistribué.",
+    "lien": "/corpus/charles_ponzi.pdf#page=2"
+   }
+  ],
+  "mesures": {
+   "duree": 11.69,
+   "attente": 42.0,
+   "appels_llm": 6,
+   "tokens_entree": 4576,
+   "tokens_sortie": 363
+  },
+  "question": "Quel rendement Charles Ponzi promettait-il à ses investisseurs ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Choisit ses recherches",
+    "detail": "Documents Agent"
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Délègue à Documents Agent",
+    "detail": "Quel rendement Charles Ponzi promettait-il à ses investisseurs dans son schéma de Ponzi ?"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Appelle rechercher_documents",
+    "detail": "rendement promis Charles Ponzi investisseurs rendement promesse"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "5 résultat(s)",
+    "detail": "Charles Ponzi ; Bernard Madoff"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Rend compte",
+    "detail": "Charles Ponzi promettait à ses investisseurs un rendement de **50 % en 90 jours** [2]."
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Réponse validée",
+    "detail": ""
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q1",
+  "categorie": "Documents",
+  "systeme": "unique",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "Charles Ponzi promettait à ses investisseurs un rendement de 50 % en 90 jours[1].",
+  "statut": "repondu",
+  "verifiee": true,
+  "sources": [
+   {
+    "numero": 1,
+    "type": "document",
+    "titre": "Charles Ponzi",
+    "detail": "p. 2, Grande fraude de 1919",
+    "contenu": "À sa sortie de prison, Charles Ponzi retourne à Boston où il organise alors la grande fraude qui portera plus tard son nom, le système de Ponzi, un système pyramidal dont l'envergure dépassera largement celle de la Banca Zarossi. Il promettait à l'investisseur un intérêt de 50 % en 90 jours. Les profits étaient censés provenir d'une spéculation sur les coupons-réponses internationaux (International postal reply coupons). La rapidité de la croissance de la bulle ainsi produite n'aura d'égale que la déconfiture des investisseurs lorsque celle-ci éclatera en août 1920. Environ 40 000 personnes avaient investi 15 millions de dollars, dont seulement un tiers leur fut redistribué.",
+    "lien": "/corpus/charles_ponzi.pdf#page=2"
+   }
+  ],
+  "mesures": {
+   "duree": 6.37,
+   "attente": 0.0,
+   "appels_llm": 4,
+   "tokens_entree": 4303,
+   "tokens_sortie": 210
+  },
+  "question": "Quel rendement Charles Ponzi promettait-il à ses investisseurs ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Choisit ses recherches",
+    "detail": "rechercher_documents"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Appelle rechercher_documents",
+    "detail": "Charles Ponzi rendement promesse investisseurs"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "5 résultat(s)",
+    "detail": "Charles Ponzi ; Bernard Madoff"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Réponse validée",
+    "detail": ""
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q7",
+  "categorie": "SQL",
+  "systeme": "classique",
+  "exactitude": 0.0,
+  "type": "fin",
+  "reponse": "Pour l’hameçonnage, la moyenne des peines d’emprisonnement relevées (3 ans, 5 ans, 7 ans, 5 ans, 5 ans, 1 an, 3 ans) est d’environ **4,1 ans** [1][3][5].  \nPour la fraude au faux conseiller bancaire, la moyenne des peines (2 ans, 3 ans, 5 ans, 5 ans) est d’environ **3,8 ans** [2][4].",
+  "statut": "repondu",
+  "verifiee": false,
+  "sources": [
+   {
+    "numero": 1,
+    "type": "document",
+    "titre": "L'hameçonnage (phishing)",
+    "detail": "p. 2, Les infractions",
+    "contenu": "• Accès frauduleux à un système de traitement automatisé de données (article 323-1 du code pénal) : le fait d'accéder ou de se maintenir, frauduleusement, dans tout ou partie d'un système de traitement automatisé de données est passible de trois ans d'emprisonnement et de 100 000 euros d'amende. Lorsqu'il en est résulté soit la suppression ou la modification de données contenues dans le système, soit une altération du fonctionnement de ce système, la peine encourue est de cinq ans d'emprisonnement et de 150 000 euros.\n• Contrefaçon et usage frauduleux de moyen de paiement (articles L163-3 et L163-4 du code monétaire et financier) : délit passible d'une peine d'emprisonnement de sept ans et de 750 000 euros d'amende.",
+    "lien": "/corpus/hameconnage.pdf#page=2"
+   },
+   {
+    "numero": 2,
+    "type": "document",
+    "titre": "Fraude au faux conseiller bancaire",
+    "detail": "p. 2, Les infractions",
+    "contenu": "• Accès frauduleux à un système de traitement automatisé de données (article 323-1 du code pénal). Le fait d'accéder ou de se maintenir, frauduleusement, dans tout ou partie d'un système de traitement automatisé de données est passible de deux ans d'emprisonnement et de 60 000 euros d'amende. Lorsqu'il en est résulté soit la suppression ou la modification de données contenues dans le système, soit une altération du fonctionnement de ce système, la peine est de trois ans d'emprisonnement et de 100 000 euros d'amende.\n• Collecte de données à caractère personnel par un moyen frauduleux, déloyal ou illicite (article 226-18 du code pénal). Le fait de collecter des données à caractère personnel par un moyen frauduleux, déloyal ou illicite est puni de cinq ans d'emprisonnement et de 300 000 euros d'amende.",
+    "lien": "/corpus/faux_conseiller_bancaire.pdf#page=2"
+   },
+   {
+    "numero": 3,
+    "type": "document",
+    "titre": "L'hameçonnage (phishing)",
+    "detail": "p. 2, Les infractions",
+    "contenu": "En fonction du cas d'espèce, les infractions suivantes peuvent être retenues :\n• Escroquerie (article 313-1 du code pénal) : l'escroquerie est le fait, soit par l'usage d'un faux nom ou d'une fausse qualité, soit par l'abus d'une qualité vraie, soit par l'emploi de manœuvres frauduleuses, de tromper une personne physique ou morale et de la déterminer ainsi, à son préjudice ou au préjudice d'un tiers, à remettre des fonds, des valeurs ou un bien quelconque, à fournir un service ou à consentir un acte opérant obligation ou décharge. Délit passible d'une peine d'emprisonnement de cinq ans et de 375 000 euros d'amende.\n• Collecte de données à caractère personnel par un moyen frauduleux, déloyal ou illicite (article 226-18 du code pénal) : une telle collecte constitue un délit passible d'une peine d'emprisonnement de cinq ans et de 300 000 euros d'amende.",
+    "lien": "/corpus/hameconnage.pdf#page=2"
+   },
+   {
+    "numero": 4,
+    "type": "document",
+    "titre": "Fraude au faux conseiller bancaire",
+    "detail": "p. 2, Les infractions",
+    "contenu": "En fonction du cas d'espèce, les infractions suivantes peuvent être retenues contre leurs auteurs :\n• Escroquerie (article 313-1 du code pénal). L'escroquerie est le fait, soit par l'usage d'un faux nom ou d'une fausse qualité, soit par l'abus d'une qualité vraie, soit par l'emploi de manœuvres frauduleuses, de tromper une personne physique ou morale et de la déterminer ainsi, à son préjudice ou au préjudice d'un tiers, à remettre des fonds, des valeurs ou un bien quelconque, à fournir un service ou à consentir un acte opérant obligation ou décharge. L'escroquerie est punie de cinq ans d'emprisonnement et de 375 000 euros d'amende.",
+    "lien": "/corpus/faux_conseiller_bancaire.pdf#page=2"
+   },
+   {
+    "numero": 5,
+    "type": "document",
+    "titre": "L'hameçonnage (phishing)",
+    "detail": "p. 2, Les infractions",
+    "contenu": "• Usurpation d'identité (article 226-4-1 du code pénal) : le fait d'usurper l'identité d'un tiers ou de faire usage d'une ou plusieurs données de toute nature permettant de l'identifier en vue de troubler sa tranquillité ou celle d'autrui, ou de porter atteinte à son honneur ou à sa considération, est passible d'une peine d'un an d'emprisonnement et de 15 000 euros d'amende.\n• Contrefaçon des marques (logos, signes, emblèmes…) utilisées lors de l'hameçonnage, prévu par les articles L.713-2 et L.713-3 du Code de la propriété intellectuelle. Délit passible d'une peine d'emprisonnement de trois ans et de 300 000 euros d'amende.",
+    "lien": "/corpus/hameconnage.pdf#page=2"
+   }
+  ],
+  "mesures": {
+   "duree": 5.05,
+   "attente": 0.0,
+   "appels_llm": 1,
+   "tokens_entree": 1386,
+   "tokens_sortie": 683
+  },
+  "question": "Quelle est la peine de prison moyenne, en années, pour chaque type d'arnaque ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Classic RAG",
+    "action": "Recherche dans les documents",
+    "detail": "5 chunks"
+   }
+  ],
+  "pertinence": 1,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q7",
+  "categorie": "SQL",
+  "systeme": "multi",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "- Le type « Système de Ponzi classique » (Charles Ponzi, Bernard Madoff, Stanford Financial, Petters Group, ZeekRewards) a une peine de prison moyenne de **28,82 ans** [1].  \n- Le type « Système de Ponzi en cryptomonnaie » (OneCoin, BitConnect) a une moyenne de **11,06 ans** [1].  \n- Le type « Fraude crypto hors Ponzi » (FTX, Terraform Labs) a une moyenne de **14,0 ans** [1].",
+  "statut": "repondu",
+  "verifiee": true,
+  "sources": [
+   {
+    "numero": 1,
+    "type": "sql",
+    "titre": "Base SQL des fraudes",
+    "detail": "SELECT t.nom AS type_arnaque, ROUND(AVG(c.peine_mois/12.0), 2) AS moyenne_annees\nFROM types_arnaque t\nJOIN affaires a ON a.type_id = t.id\nJOIN condamnations c ON c.affaire_id = a.id\nWHERE a.nom IN ('Charles Ponzi','Bernard Madoff','Stanford Financial','Petters Group','ZeekRewards','OneCoin','BitConnect','FTX','Terraform Labs')\nGROUP BY t.nom;",
+    "contenu": "type_arnaque | moyenne_annees\nFraude crypto hors Ponzi | 14.0\nSystème de Ponzi classique | 28.82\nSystème de Ponzi en cryptomonnaie | 11.06",
+    "lien": ""
+   }
+  ],
+  "mesures": {
+   "duree": 16.38,
+   "attente": 31.5,
+   "appels_llm": 6,
+   "tokens_entree": 4463,
+   "tokens_sortie": 1006
+  },
+  "question": "Quelle est la peine de prison moyenne, en années, pour chaque type d'arnaque ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Choisit ses recherches",
+    "detail": "SQL Agent"
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Délègue à SQL Agent",
+    "detail": "Quel est la peine de prison moyenne, en années, pour chaque type d'arnaque parmi les fraudes suivantes : Ponzi, Madoff, Stanford, Petters, ZeekRewards, OneCoin, BitConnect, FTX, Terraform ?"
+   },
+   {
+    "type": "etape",
+    "acteur": "SQL Agent",
+    "action": "Appelle interroger_base",
+    "detail": "SELECT t.nom AS type_arnaque, ROUND(AVG(c.peine_mois/12.0), 2) AS moyenne_annees\nFROM types_arnaque t\nJOIN affaires a ON a.type_id = t.id\nJOIN condamnations c ON c.affaire_id = a.id\nWHERE a.nom IN ('Charles Ponzi','Bernard Madoff','Stanford Financial','Petters Group','ZeekRewards','OneCoin','BitConnect','FTX','Terraform Labs')\nGROUP BY t.nom;"
+   },
+   {
+    "type": "etape",
+    "acteur": "SQL Agent",
+    "action": "1 résultat(s)",
+    "detail": "Base SQL des fraudes"
+   },
+   {
+    "type": "etape",
+    "acteur": "SQL Agent",
+    "action": "Rend compte",
+    "detail": "- Le type « Système de Ponzi classique » (incluant Charles Ponzi, Bernard Madoff, Stanford Financial, Petters Group et ZeekRewards) a une peine de prison moyenne de **28,82 ans** [1].  \n- Le type « Système de Ponzi en cryptomonnaie » (OneCoin et BitConnect) présente une moyenne de **11,06 ans** [1].  \n- Le type « Fraude crypto hors Ponzi » (FTX et Terraform Labs) a une moyenne de **14,0 ans** [1]."
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Réponse validée",
+    "detail": ""
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q7",
+  "categorie": "SQL",
+  "systeme": "unique",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "- Fraude crypto hors Ponzi : environ 14 années en moyenne [1]  \n- Système de Ponzi classique : environ 28,8 années en moyenne [1]  \n- Système de Ponzi en cryptomonnaie : environ 11,1 années en moyenne [1]",
+  "statut": "repondu",
+  "verifiee": true,
+  "sources": [
+   {
+    "numero": 1,
+    "type": "sql",
+    "titre": "Base SQL des fraudes",
+    "detail": "SELECT t.nom, AVG(c.peine_mois/12.0) AS moyenne_annees FROM types_arnaque t JOIN affaires a ON a.type_id = t.id JOIN condamnations c ON c.affaire_id = a.id GROUP BY t.nom;",
+    "contenu": "nom | moyenne_annees\nFraude crypto hors Ponzi | 14.0\nSystème de Ponzi classique | 28.82051282051282\nSystème de Ponzi en cryptomonnaie | 11.055555555555555",
+    "lien": ""
+   }
+  ],
+  "mesures": {
+   "duree": 7.93,
+   "attente": 0.0,
+   "appels_llm": 4,
+   "tokens_entree": 3031,
+   "tokens_sortie": 502
+  },
+  "question": "Quelle est la peine de prison moyenne, en années, pour chaque type d'arnaque ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Choisit ses recherches",
+    "detail": "interroger_base"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Appelle interroger_base",
+    "detail": "SELECT t.nom, AVG(c.peine_mois/12.0) AS moyenne_annees FROM types_arnaque t JOIN affaires a ON a.type_id = t.id JOIN condamnations c ON c.affaire_id = a.id GROUP BY t.nom;"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "1 résultat(s)",
+    "detail": "Base SQL des fraudes"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Réponse validée",
+    "detail": ""
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q9",
+  "categorie": "Web",
+  "systeme": "classique",
+  "exactitude": 0.0,
+  "type": "fin",
+  "reponse": "Le corpus ne contient pas d'information suffisante pour répondre à cette question.",
+  "statut": "information_absente",
+  "verifiee": false,
+  "sources": [],
+  "mesures": {
+   "duree": 2.49,
+   "attente": 0.0,
+   "appels_llm": 1,
+   "tokens_entree": 1270,
+   "tokens_sortie": 91
+  },
+  "question": "À combien le FBI (IC3) a-t-il chiffré les pertes totales dues à la cybercriminalité en 2024 ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Classic RAG",
+    "action": "Recherche dans les documents",
+    "detail": "5 chunks"
+   }
+  ],
+  "pertinence": 1,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q9",
+  "categorie": "Web",
+  "systeme": "multi",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "Le FBI, via son Internet Crime Complaint Center (IC3), a estimé les pertes totales liées à la cybercriminalité en 2024 à **16,6 milliards de dollars** [3].",
+  "statut": "repondu",
+  "verifiee": true,
+  "sources": [
+   {
+    "numero": 3,
+    "type": "web",
+    "titre": "The FBI Released Its Internet Crime Report 2024 — FBI",
+    "detail": "www.fbi.gov",
+    "contenu": "Apr 23, 2025 · In 2024, the FBI’s Internet Crime Complaint Center (IC3) received 859,532 complaints with related losses topping $16.6 billion. That is a 33% increase in losses from 2023.",
+    "lien": "https://www.fbi.gov/contact-us/field-offices/atlanta/news/the-fbi-released-its-internet-crime-report-2024"
+   }
+  ],
+  "mesures": {
+   "duree": 17.1,
+   "attente": 0.0,
+   "appels_llm": 6,
+   "tokens_entree": 3897,
+   "tokens_sortie": 637
+  },
+  "question": "À combien le FBI (IC3) a-t-il chiffré les pertes totales dues à la cybercriminalité en 2024 ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Choisit ses recherches",
+    "detail": "Web Agent"
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Délègue à Web Agent",
+    "detail": "Rechercher l'information sur le montant total des pertes dues à la cybercriminalité en 2024 selon le FBI Internet Crime Complaint Center (IC3)."
+   },
+   {
+    "type": "etape",
+    "acteur": "Web Agent",
+    "action": "Appelle rechercher_web",
+    "detail": "FBI IC3 2024 total losses cybercrime"
+   },
+   {
+    "type": "etape",
+    "acteur": "Web Agent",
+    "action": "5 résultat(s)",
+    "detail": "1 2024 IC3 ANNUAL REPORT ; FBI Releases Annual Internet Crime Report ; The FBI Released Its Internet Crime Report 2024 — FBI ; 2024 FBI IC3 Cybercrime Report: A Breakdown | CertifID ; Cybercrime Losses Increased by 33% in 2024 to $16.6bn"
+   },
+   {
+    "type": "etape",
+    "acteur": "Web Agent",
+    "action": "Rend compte",
+    "detail": "En 2024, le FBI Internet Crime Complaint Center (IC3) a enregistré des pertes totales liées à la cybercriminalité de **16,6 milliards de dollars** [3]. Ce chiffre provient du rapport annuel 2024 publié le 23 avril 2025 [3]."
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Réponse validée",
+    "detail": ""
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q9",
+  "categorie": "Web",
+  "systeme": "unique",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "En 2024, le FBI, via son Internet Crime Complaint Center (IC3), a estimé les pertes totales liées à la cybercriminalité à environ **16,6 milliards de dollars**[3].",
+  "statut": "repondu",
+  "verifiee": true,
+  "sources": [
+   {
+    "numero": 3,
+    "type": "web",
+    "titre": "The FBI Released Its Internet Crime Report 2024 — FBI",
+    "detail": "www.fbi.gov",
+    "contenu": "Apr 23, 2025 · In 2024, the FBI’s Internet Crime Complaint Center (IC3) received 859,532 complaints with related losses topping $16.6 billion. That is a 33% increase in losses from 2023.",
+    "lien": "https://www.fbi.gov/contact-us/field-offices/atlanta/news/the-fbi-released-its-internet-crime-report-2024"
+   }
+  ],
+  "mesures": {
+   "duree": 11.11,
+   "attente": 0.0,
+   "appels_llm": 4,
+   "tokens_entree": 3516,
+   "tokens_sortie": 309
+  },
+  "question": "À combien le FBI (IC3) a-t-il chiffré les pertes totales dues à la cybercriminalité en 2024 ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Choisit ses recherches",
+    "detail": "rechercher_web"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Appelle rechercher_web",
+    "detail": "FBI IC3 pertes totales cybercriminalité 2024 montant"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "5 résultat(s)",
+    "detail": "1 2024 IC3 ANNUAL REPORT ; FBI Releases Annual Internet Crime Report ; The FBI Released Its Internet Crime Report 2024 — FBI ; Cybercrime Losses Increased by 33% in 2024 to $16.6bn ; Cybercriminalité : 16,6 milliards de dollars de pertes aux ..."
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Réponse validée",
+    "detail": ""
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q11",
+  "categorie": "Combinée",
+  "systeme": "classique",
+  "exactitude": 0.5,
+  "type": "fin",
+  "reponse": "OneCoin est présenté comme une cryptomonnaie mais fonctionne en réalité comme un système de Ponzi, reposant sur des sociétés offshore et des promesses d’investissements fictifs [1]. À ce jour, la seule peine de prison mentionnée dans les extraits est celle de Mark Scott, condamné à dix ans d’incarcération pour son rôle dans l’escroquerie OneCoin [2].",
+  "statut": "repondu",
+  "verifiee": false,
+  "sources": [
+   {
+    "numero": 1,
+    "type": "document",
+    "titre": "OneCoin",
+    "detail": "p. 1, Introduction",
+    "contenu": "OneCoin est un système de Ponzi présenté comme une cryptomonnaie par des sociétés offshore basées en Bulgarie, OneCoin Ltd (immatriculée à Dubai) et OneLife Network Ltd (immatriculée au Belize), fondées par Ruja Ignatova avec Sebastian Greenwood. OneCoin est considérée comme un système de Ponzi de par sa structure organisationnelle et par l'implication de personnes-clés de OneCoin dans des escroqueries similaires par le passé. The Times l'a décrit comme « l'une des plus grosses escroqueries de tous les temps ». La justice américaine avance le chiffre de 3 millions de victimes dans le monde.",
+    "lien": "/corpus/onecoin.pdf#page=1"
+   },
+   {
+    "numero": 2,
+    "type": "document",
+    "titre": "OneCoin",
+    "detail": "p. 5, Interdictions et arrestations",
+    "contenu": "400 millions de dollars en Bitcoins captés par Onecoin auraient été en partie blanchis via un mixeur de crypto-monnaie dans le cadre de l'affaire Omegapro, une autre arnaque pyramidale organisée par certains anciens leaders de Onecoin.\nLe 25 janvier 2024, Mark Scott, avocat américain, a été condamné à dix ans de prison pour son rôle dans l'escroquerie OneCoin.",
+    "lien": "/corpus/onecoin.pdf#page=5"
+   }
+  ],
+  "mesures": {
+   "duree": 3.5,
+   "attente": 0.0,
+   "appels_llm": 1,
+   "tokens_entree": 1006,
+   "tokens_sortie": 299
+  },
+  "question": "Explique le mécanisme de OneCoin et donne le total des années de prison déjà prononcées dans cette affaire.",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Classic RAG",
+    "action": "Recherche dans les documents",
+    "detail": "5 chunks"
+   }
+  ],
+  "pertinence": 2,
+  "hallucinations": 2
+ },
+ {
+  "id": "Q11",
+  "categorie": "Combinée",
+  "systeme": "multi",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "OneCoin était présenté comme une cryptomonnaie, mais fonctionnait en réalité comme un système de Ponzi : les participants achetaient des « coins » à prix fixe et étaient incités à recruter de nouveaux investisseurs, les fonds de ces derniers servant à payer les rendements promis aux premiers, sans aucun actif réel sous‑jacent [4]. Le total des peines de prison déjà prononcées dans l’affaire s’élève à 30 années cumulées [6].",
+  "statut": "repondu",
+  "verifiee": false,
+  "sources": [
+   {
+    "numero": 4,
+    "type": "document",
+    "titre": "OneCoin",
+    "detail": "p. 1, Introduction",
+    "contenu": "OneCoin est un système de Ponzi présenté comme une cryptomonnaie par des sociétés offshore basées en Bulgarie, OneCoin Ltd (immatriculée à Dubai) et OneLife Network Ltd (immatriculée au Belize), fondées par Ruja Ignatova avec Sebastian Greenwood. OneCoin est considérée comme un système de Ponzi de par sa structure organisationnelle et par l'implication de personnes-clés de OneCoin dans des escroqueries similaires par le passé. The Times l'a décrit comme « l'une des plus grosses escroqueries de tous les temps ». La justice américaine avance le chiffre de 3 millions de victimes dans le monde.",
+    "lien": "/corpus/onecoin.pdf#page=1"
+   },
+   {
+    "numero": 6,
+    "type": "sql",
+    "titre": "Base SQL des fraudes",
+    "detail": "SELECT SUM(peine_mois)/12.0 AS total_annees FROM condamnations c JOIN affaires a ON c.affaire_id = a.id WHERE a.nom = 'OneCoin';",
+    "contenu": "total_annees\n30.0",
+    "lien": ""
+   }
+  ],
+  "mesures": {
+   "duree": 34.85,
+   "attente": 42.0,
+   "appels_llm": 11,
+   "tokens_entree": 9898,
+   "tokens_sortie": 2982
+  },
+  "question": "Explique le mécanisme de OneCoin et donne le total des années de prison déjà prononcées dans cette affaire.",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Choisit ses recherches",
+    "detail": "Documents Agent"
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Délègue à Documents Agent",
+    "detail": "Fournis le récit de l'affaire OneCoin, décris son mécanisme de fraude, et indique les conseils aux victimes."
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Appelle rechercher_documents",
+    "detail": "OneCoin récit mécanisme fraude conseils victimes"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "5 résultat(s)",
+    "detail": "OneCoin ; Fraude au faux conseiller bancaire"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Rend compte",
+    "detail": "OneCoin était présenté comme une cryptomonnaie par la société offshore OneCoin Ltd (Dubai) et OneLife Network Ltd (Belize), fondée par Ruja Ignatova et Sebastian Greenwood, mais il s’est avéré être un système de Ponzi de grande ampleur, qualifié par la justice américaine de l’une des plus grosses escroqueries de tous les temps avec environ 3 millions de victimes dans le monde [4]. Le mécanisme reposait sur la promesse d’un « coin » virtuel dont la valeur était artificiellement gonflée ; les participants étaient incités à recruter de nouveaux investisseurs dont les fonds alimentaient les rendements promis aux premiers entrants, tandis que les prétendus « Bitcoin » captés étaient en partie blanchis via des mixeurs de cryptomonnaies [4][3]. Les autorités recommandent aux victimes de rester vigilantes face aux documents et aux offres non vérifiées, de signaler immédiatement tout contact avec OneCoin aux services de police ou aux régulateurs financiers, et de ne jamais transférer d’argent ou fournir des informations personnelles sans confirmation officielle [1]."
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Choisit ses recherches",
+    "detail": "SQL Agent"
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Délègue à SQL Agent",
+    "detail": "Donne le total des années de prison déjà prononcées dans l'affaire OneCoin, en additionnant toutes les peines condamnées jusqu'à présent."
+   },
+   {
+    "type": "etape",
+    "acteur": "SQL Agent",
+    "action": "Appelle interroger_base",
+    "detail": "SELECT SUM(peine_mois)/12.0 AS total_annees FROM condamnations c JOIN affaires a ON c.affaire_id = a.id WHERE a.nom = 'OneCoin';"
+   },
+   {
+    "type": "etape",
+    "acteur": "SQL Agent",
+    "action": "1 résultat(s)",
+    "detail": "Base SQL des fraudes"
+   },
+   {
+    "type": "etape",
+    "acteur": "SQL Agent",
+    "action": "Rend compte",
+    "detail": "Le total des peines de prison déjà prononcées dans l’affaire OneCoin s’élève à **30 années** au cumul de toutes les condamnations enregistrées [6]."
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Correction demandée",
+    "detail": "Le total de 30 années provient de [6], pas de [2] : remplacer la citation. Le mécanisme détaillé (prix fixe, recrutement, fonds des nouveaux pour payer les anciens, absence d’actif) n’est pas dans [1] ; [4] ne soutient que « Ponzi présenté comme cryptomonnaie » et [1] qu’un avertissement de système pyramidal. Il faut citer une source adaptée ou retirer ces détails non sourcés."
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Correction demandée",
+    "detail": "Les détails du mécanisme (achat à prix fixe, incitation au recrutement, fonds des nouveaux investisseurs servant à payer les premiers, absence d’actif sous-jacent) ne figurent pas dans la source [4], qui se limite à qualifier OneCoin de système de Ponzi et à mentionner ses fondateurs. Il faut citer une source qui décrit réellement ce mécanisme ou reformuler pour ne garder que ce que [4] soutient ; le total de 30 années est bien étayé par [6]."
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 2
+ },
+ {
+  "id": "Q11",
+  "categorie": "Combinée",
+  "systeme": "unique",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "OneCoin se présentait comme une cryptomonnaie mais fonctionnait en réalité comme un système de Ponzi : les participants achetaient des packages éducatifs coûteux, devenaient des associés marketing indépendants et étaient incités à recruter d’autres membres, recevant des commissions en OneCoin et en devises, alors que les jetons ne pouvaient jamais être convertis en argent réel [1][2][3][4][5].  \nLes peines de prison déjà prononcées dans cette affaire s’élèvent à un total de 30 années [6].",
+  "statut": "repondu",
+  "verifiee": true,
+  "sources": [
+   {
+    "numero": 1,
+    "type": "document",
+    "titre": "OneCoin",
+    "detail": "p. 1, Introduction",
+    "contenu": "OneCoin est un système de Ponzi présenté comme une cryptomonnaie par des sociétés offshore basées en Bulgarie, OneCoin Ltd (immatriculée à Dubai) et OneLife Network Ltd (immatriculée au Belize), fondées par Ruja Ignatova avec Sebastian Greenwood. OneCoin est considérée comme un système de Ponzi de par sa structure organisationnelle et par l'implication de personnes-clés de OneCoin dans des escroqueries similaires par le passé. The Times l'a décrit comme « l'une des plus grosses escroqueries de tous les temps ». La justice américaine avance le chiffre de 3 millions de victimes dans le monde.",
+    "lien": "/corpus/onecoin.pdf#page=1"
+   },
+   {
+    "numero": 2,
+    "type": "document",
+    "titre": "OneCoin",
+    "detail": "p. 3, Concept",
+    "contenu": "Les personnes achetant des packages OneCoin sont considérées comme des associés marketing indépendants (independant marketing associates, ou IMA). Elles sont encouragées à recruter des nouveaux membres et vendre des packages éducatifs, et touchent une commission sur les ventes, ainsi que sur les ventes de leur réseau, sur le modèle de la vente multiniveau. La commission est reversée à 60 % en OneCoin et à 40 % en devises, au bout de la dixième personne entrée dans le système.",
+    "lien": "/corpus/onecoin.pdf#page=3"
+   },
+   {
+    "numero": 3,
+    "type": "document",
+    "titre": "OneCoin",
+    "detail": "p. 2, Concept",
+    "contenu": "Selon OneCoin, son activité principale consiste à vendre du matériel éducatif sur les cryptomonnaies et la finance à des fins commerciales. Les membres peuvent acheter des packages éducatifs allant de 100 euros à 118 000 euros ou, selon un blog de l'industrie, 225 500 euros. De plus, dans une réunion de recrutement OneCoin typique, les recruteurs parlent principalement d'investir dans la crypto-monnaie et le matériel éducatif est à peine mentionné.",
+    "lien": "/corpus/onecoin.pdf#page=2"
+   },
+   {
+    "numero": 4,
+    "type": "document",
+    "titre": "OneCoin",
+    "detail": "p. 2, Concept",
+    "contenu": "La plateforme ferma sans préavis en janvier 2017. Pendant les années qui suivirent, OneCoin promit l'arrivée d'une nouvelle plateforme d'échange qui permettrait de convertir les OneCoin en devises ; l'arrivée de cette plateforme fut présentée comme imminente à de nombreuses reprises. Les OneCoin ne peuvent donc pas en pratique être converties en monnaie.",
+    "lien": "/corpus/onecoin.pdf#page=2"
+   },
+   {
+    "numero": 5,
+    "type": "document",
+    "titre": "OneCoin",
+    "detail": "p. 2, Concept",
+    "contenu": "Les Onecoins pouvaient être utilisées sur un site d'achats en ligne, DealShaker, créé par OneCoin ; ce site vend des produits de basse qualité, et il est impossible de payer 100 % du montant en OneCoin. Il était possible, en théorie, d'échanger des OneCoins contre une autre devise via le OneCoin Exchange, xcoinx, un site réservé aux membres qui avaient investi plus qu'un simple package de démarrage. Les OneCoins pouvaient être échangées contre des euros, qui étaient placés dans un portefeuille virtuel à partir duquel ils pouvaient en théorie être demandés par virement bancaire. La plateforme marché avait des limites de vente quotidiennes en fonction des packages dans lesquels le vendeur avait investi, ce qui limitait considérablement le montant des OneCoins qui pouvaient être échangées ; de plus, les transactions avaient tendance à expirer.",
+    "lien": "/corpus/onecoin.pdf#page=2"
+   },
+   {
+    "numero": 6,
+    "type": "sql",
+    "titre": "Base SQL des fraudes",
+    "detail": "SELECT SUM(peine_mois)/12.0 AS total_annees FROM condamnations c JOIN affaires a ON c.affaire_id = a.id WHERE a.nom = 'OneCoin';",
+    "contenu": "total_annees\n30.0",
+    "lien": ""
+   }
+  ],
+  "mesures": {
+   "duree": 14.48,
+   "attente": 0.0,
+   "appels_llm": 5,
+   "tokens_entree": 6280,
+   "tokens_sortie": 1014
+  },
+  "question": "Explique le mécanisme de OneCoin et donne le total des années de prison déjà prononcées dans cette affaire.",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Choisit ses recherches",
+    "detail": "rechercher_documents"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Appelle rechercher_documents",
+    "detail": "OneCoin mécanisme"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "5 résultat(s)",
+    "detail": "OneCoin"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Choisit ses recherches",
+    "detail": "interroger_base"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Appelle interroger_base",
+    "detail": "SELECT SUM(peine_mois)/12.0 AS total_annees FROM condamnations c JOIN affaires a ON c.affaire_id = a.id WHERE a.nom = 'OneCoin';"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "1 résultat(s)",
+    "detail": "Base SQL des fraudes"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Réponse validée",
+    "detail": ""
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 1
+ },
+ {
+  "id": "Q4",
+  "categorie": "Documents",
+  "systeme": "classique",
+  "exactitude": 0.33,
+  "type": "fin",
+  "reponse": "Bernard Madoff a été condamné le 29 juin 2009 à 150 ans de prison, le maximum prévu par la loi [2].  \nLes peines de Charles Ponzi et la peine maximale encourue par Konstantin Ignatov ne figurent pas dans les extraits.",
+  "statut": "repondu",
+  "verifiee": false,
+  "sources": [
+   {
+    "numero": 2,
+    "type": "document",
+    "titre": "Bernard Madoff",
+    "detail": "p. 1, Introduction",
+    "contenu": "Le 12 décembre 2008, il est arrêté et inculpé par le FBI pour avoir réalisé une escroquerie de type « système de Ponzi », qui a fonctionné pendant 48 ans de 1960 à la crise bancaire et financière de l'automne 2008 et qui pourrait porter sur 65 milliards de dollars américains. Il est condamné le 29 juin 2009 à 150 ans de prison, le maximum prévu par la loi. Si les estimations des montants en jeu se révélaient justes, il s'agirait en 2009 de la perte la plus élevée causée par l'escroquerie ou l'erreur d'appréciation d'un opérateur de marché, d'un employé ou d'un patron d'établissement financier.",
+    "lien": "/corpus/bernard_madoff.pdf#page=1"
+   }
+  ],
+  "mesures": {
+   "duree": 2.54,
+   "attente": 0.0,
+   "appels_llm": 1,
+   "tokens_entree": 1038,
+   "tokens_sortie": 323
+  },
+  "question": "Compare la peine fédérale de Charles Ponzi, celle de Bernard Madoff et la peine maximale encourue par Konstantin Ignatov.",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Classic RAG",
+    "action": "Recherche dans les documents",
+    "detail": "5 chunks"
+   }
+  ],
+  "pertinence": 2,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q4",
+  "categorie": "Documents",
+  "systeme": "multi_documents",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "Charles Ponzi a été condamné à cinq ans de prison fédérale, avec une peine supplémentaire de sept à neuf ans pour une autre partie de l’affaire, sans amende mentionnée [1].  \nBernard Madoff a reçu la peine maximale de 150 ans d’emprisonnement fédéral, aucune amende précisée dans les sources [5][7].  \nKonstantin Ignatov encourt une peine maximale de 90 ans de prison pour blanchiment d’argent et fraude, sans amende indiquée [6].",
+  "statut": "repondu",
+  "verifiee": true,
+  "sources": [
+   {
+    "numero": 1,
+    "type": "document",
+    "titre": "Charles Ponzi",
+    "detail": "p. 2-3, Grande fraude de 1919",
+    "contenu": "Dénoncé dans le Boston Post, sous le coup de plusieurs investigations fédérales et de l'État, il se rend aux autorités le 12 août 1920. Dans le procès fédéral qui s'ensuit, Ponzi plaide coupable et est condamné à cinq ans de prison. Libéré après trois ans et demi, il doit alors faire face à des charges au niveau de l'État du Massachusetts.\nLe procès va jusqu'à la Cour suprême des États-Unis et il est à nouveau condamné pour une autre partie de la même affaire à une peine de sept à neuf ans de prison.\nEntre-temps il se rend en Floride où il reprend ses arnaques et est condamné à un an de prison en 1926. Il est incarcéré en février 1927 à la prison d'État de Charlestown, située à Boston dans le Massachusetts, afin de purger sa peine.",
+    "lien": "/corpus/charles_ponzi.pdf#page=2"
+   },
+   {
+    "numero": 5,
+    "type": "document",
+    "titre": "Bernard Madoff",
+    "detail": "p. 1, Introduction",
+    "contenu": "Le 12 décembre 2008, il est arrêté et inculpé par le FBI pour avoir réalisé une escroquerie de type « système de Ponzi », qui a fonctionné pendant 48 ans de 1960 à la crise bancaire et financière de l'automne 2008 et qui pourrait porter sur 65 milliards de dollars américains. Il est condamné le 29 juin 2009 à 150 ans de prison, le maximum prévu par la loi. Si les estimations des montants en jeu se révélaient justes, il s'agirait en 2009 de la perte la plus élevée causée par l'escroquerie ou l'erreur d'appréciation d'un opérateur de marché, d'un employé ou d'un patron d'établissement financier.",
+    "lien": "/corpus/bernard_madoff.pdf#page=1"
+   },
+   {
+    "numero": 6,
+    "type": "document",
+    "titre": "OneCoin",
+    "detail": "p. 1, Introduction",
+    "contenu": "Le parquet américain pense que le système a rapporté environ 4 milliards de dollars au niveau mondial. En Chine, les forces de l'ordre ont récupéré 1,7 milliard de yuans (267,5 millions de dollars), et poursuivent 98 personnes. Ruja Ignatova a disparu en 2017, à peu près au même moment où les autorités américaines émirent un mandat secret pour son arrestation ; elle fut remplacée au sein de l'organisation par son frère, Konstantin Ignatov. La plupart des dirigeants ont maintenant disparu ou ont été arrêtés. Greenwood a été arrêté en 2018, tout comme Ignatov en mars 2019. En novembre 2019, Ignatov a plaidé coupable à des accusations de blanchiment d'argent et de fraude. La peine maximale encourue pour ces accusations est de 90 ans de prison.",
+    "lien": "/corpus/onecoin.pdf#page=1"
+   },
+   {
+    "numero": 7,
+    "type": "document",
+    "titre": "Bernard Madoff",
+    "detail": "p. 3-4, Arrestation et condamnation",
+    "contenu": "Le 12 mars 2009, il plaide coupable, évitant de ce fait un procès devant un grand jury. L'essentiel de ses biens est saisi pour satisfaire les poursuites et son jugement fixé au 16 juin 2009. Ce jour-là, le verdict est reporté au 29 juin. Le liquidateur judiciaire annonce avoir porté plainte pour récupérer 10 milliards de dollars versés à des fonds d'investissements clients du financier.\nAu 16 juin 2009, Irving Picard a reçu 8 848 plaintes liées à 3 565 comptes ouverts chez Madoff, certains étant des comptes conjoints. Le 29 juin 2009, le tribunal de New York condamne Bernard Madoff à 150 ans de prison ferme. Le financier ne fait pas appel. Son frère cadet, Peter Madoff est arrêté le 29 juin 2012 et plaide coupable de fraude financière. Il est condamné le 20 décembre de la même année à 10 ans de prison pour son implication dans l'escroquerie.",
+    "lien": "/corpus/bernard_madoff.pdf#page=3"
+   }
+  ],
+  "mesures": {
+   "duree": 18.1,
+   "attente": 21.0,
+   "appels_llm": 7,
+   "tokens_entree": 8586,
+   "tokens_sortie": 1123
+  },
+  "question": "Compare la peine fédérale de Charles Ponzi, celle de Bernard Madoff et la peine maximale encourue par Konstantin Ignatov.",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Choisit ses recherches",
+    "detail": "Documents Agent"
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Délègue à Documents Agent",
+    "detail": "Fournir les peines fédérales de Charles Ponzi, Bernard Madoff et la peine maximale encourue par Konstantin Ignatov, en précisant les durées d'emprisonnement et les amendes le cas échéant."
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Appelle rechercher_documents",
+    "detail": "Charles Ponzi peine fédérale emprisonnement amende"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "5 résultat(s)",
+    "detail": "Charles Ponzi ; Bernard Madoff"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Appelle rechercher_documents",
+    "detail": "Konstantin Ignatov peine maximale emprisonnement amende"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "5 résultat(s)",
+    "detail": "OneCoin ; Bernard Madoff ; L'hameçonnage (phishing) ; Fraude au faux conseiller bancaire"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Rend compte",
+    "detail": "Charles Ponzi a été condamné dans le cadre d’un procès fédéral à cinq ans de prison, puis à une peine supplémentaire de sept à neuf ans pour une autre partie de la même affaire ; aucune amende n’est mentionnée dans les sources disponibles[1].  \nBernard Madoff a été condamné à 150 ans d’emprisonnement, la peine maximale prévue par la loi, sans amende spécifiée dans les documents consultés[5][7].  \nPour Konstantin Ignatov, la peine maximale encourue pour les accusations de blanchiment d’argent et de fraude est de 90 ans de prison, aucune amende n’étant indiquée[6]."
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Réponse validée",
+    "detail": ""
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q4",
+  "categorie": "Documents",
+  "systeme": "multi",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "Charles Ponzi a été condamné à **cinq ans de prison fédérale** lors de son premier procès, puis à **une peine supplémentaire de sept à neuf ans** dans une procédure ultérieure [1]. Bernard Madoff a reçu la peine fédérale maximale de **150 ans d’emprisonnement** [5][9]. La peine maximale encourue par Konstantin Ignatov, lié à l’affaire OneCoin, était de **90 ans d’emprisonnement** [10].",
+  "statut": "repondu",
+  "verifiee": true,
+  "sources": [
+   {
+    "numero": 1,
+    "type": "document",
+    "titre": "Charles Ponzi",
+    "detail": "p. 2-3, Grande fraude de 1919",
+    "contenu": "Dénoncé dans le Boston Post, sous le coup de plusieurs investigations fédérales et de l'État, il se rend aux autorités le 12 août 1920. Dans le procès fédéral qui s'ensuit, Ponzi plaide coupable et est condamné à cinq ans de prison. Libéré après trois ans et demi, il doit alors faire face à des charges au niveau de l'État du Massachusetts.\nLe procès va jusqu'à la Cour suprême des États-Unis et il est à nouveau condamné pour une autre partie de la même affaire à une peine de sept à neuf ans de prison.\nEntre-temps il se rend en Floride où il reprend ses arnaques et est condamné à un an de prison en 1926. Il est incarcéré en février 1927 à la prison d'État de Charlestown, située à Boston dans le Massachusetts, afin de purger sa peine.",
+    "lien": "/corpus/charles_ponzi.pdf#page=2"
+   },
+   {
+    "numero": 5,
+    "type": "document",
+    "titre": "Bernard Madoff",
+    "detail": "p. 1, Introduction",
+    "contenu": "Le 12 décembre 2008, il est arrêté et inculpé par le FBI pour avoir réalisé une escroquerie de type « système de Ponzi », qui a fonctionné pendant 48 ans de 1960 à la crise bancaire et financière de l'automne 2008 et qui pourrait porter sur 65 milliards de dollars américains. Il est condamné le 29 juin 2009 à 150 ans de prison, le maximum prévu par la loi. Si les estimations des montants en jeu se révélaient justes, il s'agirait en 2009 de la perte la plus élevée causée par l'escroquerie ou l'erreur d'appréciation d'un opérateur de marché, d'un employé ou d'un patron d'établissement financier.",
+    "lien": "/corpus/bernard_madoff.pdf#page=1"
+   },
+   {
+    "numero": 9,
+    "type": "document",
+    "titre": "Bernard Madoff",
+    "detail": "p. 3-4, Arrestation et condamnation",
+    "contenu": "Le 12 mars 2009, il plaide coupable, évitant de ce fait un procès devant un grand jury. L'essentiel de ses biens est saisi pour satisfaire les poursuites et son jugement fixé au 16 juin 2009. Ce jour-là, le verdict est reporté au 29 juin. Le liquidateur judiciaire annonce avoir porté plainte pour récupérer 10 milliards de dollars versés à des fonds d'investissements clients du financier.\nAu 16 juin 2009, Irving Picard a reçu 8 848 plaintes liées à 3 565 comptes ouverts chez Madoff, certains étant des comptes conjoints. Le 29 juin 2009, le tribunal de New York condamne Bernard Madoff à 150 ans de prison ferme. Le financier ne fait pas appel. Son frère cadet, Peter Madoff est arrêté le 29 juin 2012 et plaide coupable de fraude financière. Il est condamné le 20 décembre de la même année à 10 ans de prison pour son implication dans l'escroquerie.",
+    "lien": "/corpus/bernard_madoff.pdf#page=3"
+   },
+   {
+    "numero": 10,
+    "type": "web",
+    "titre": "OneCoin - Wikipedia",
+    "detail": "en.wikipedia.org",
+    "contenu": "In November 2019, Konstantin Ignatov pleaded guilty to charges of money laundering and fraud. The total maximum sentence for the charges is 90 years in prison. [15]",
+    "lien": "https://en.wikipedia.org/wiki/OneCoin"
+   }
+  ],
+  "mesures": {
+   "duree": 38.99,
+   "attente": 42.0,
+   "appels_llm": 13,
+   "tokens_entree": 13547,
+   "tokens_sortie": 2827
+  },
+  "question": "Compare la peine fédérale de Charles Ponzi, celle de Bernard Madoff et la peine maximale encourue par Konstantin Ignatov.",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Choisit ses recherches",
+    "detail": "Documents Agent"
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Délègue à Documents Agent",
+    "detail": "Fournir le récit de l'affaire de Charles Ponzi, notamment la peine fédérale qui lui a été infligée."
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Appelle rechercher_documents",
+    "detail": "Charles Ponzi affaire peine fédérale infligée"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "5 résultat(s)",
+    "detail": "Charles Ponzi ; Bernard Madoff"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Rend compte",
+    "detail": "Charles Ponzi, escroc italien qui a monté le célèbre système de fraude pyramidale de 1919‑1920, a été poursuivi à la fois par les autorités fédérales et par l’État du Massachusetts ; lors du premier procès fédéral, il a plaidé coupable et a été condamné à **cinq ans de prison** [1]. Après son incarcération partielle, l’affaire a été portée devant la Cour suprême des États-Unis, où il a de nouveau été condamné pour une autre partie du même dossier à une peine de **sept à neuf ans de prison** [1]. Il a finalement purgé ces peines, a été libéré après trois ans et demi, puis a écopé d’autres condamnations au niveau étatique, dont un an de prison en Floride en 1926 [1]."
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Choisit ses recherches",
+    "detail": "Documents Agent"
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Délègue à Documents Agent",
+    "detail": "Fournir le récit de l'affaire de Bernard Madoff, notamment la peine fédérale qui lui a été infligée."
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Appelle rechercher_documents",
+    "detail": "Bernard Madoff peine fédérale infligée"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "5 résultat(s)",
+    "detail": "Bernard Madoff"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Rend compte",
+    "detail": "Bernard Madoff a été arrêté le 12 décembre 2008 et inculpé pour avoir mené pendant 48 ans un système de Ponzi estimé à 65 milliards de dollars [5]. Il a plaidé coupable le 12 mars 2009, évitant ainsi un procès, et le 29 juin 2009 le tribunal fédéral de New York l’a condamné à **150 ans de prison ferme**, la peine maximale prévue par la loi [5][9]. La condamnation a été suivie par la saisie de la plupart de ses biens afin de tenter de rembourser les victimes [9]. Madoff a purgé sa peine à la prison fédérale de Butner, en Caroline du Nord, où il est décédé en 2021 [6][7]."
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Choisit ses recherches",
+    "detail": "Web Agent"
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Délègue à Web Agent",
+    "detail": "Quel était la peine maximale encourue par Konstantin Ignatov, le fondateur de OneCoin, selon les informations judiciaires ou médiatiques?"
+   },
+   {
+    "type": "etape",
+    "acteur": "Web Agent",
+    "action": "Appelle rechercher_web",
+    "detail": "Konstantin Ignatov peine maximale encourue OneCoin"
+   },
+   {
+    "type": "etape",
+    "acteur": "Web Agent",
+    "action": "5 résultat(s)",
+    "detail": "OneCoin - Wikipedia ; Ruja Ignatova - Wikipedia ; Konstantin Ignatov de OneCoin condamné à une peine de prison ; U.S. calls 'OneCoin' huge pyramid scheme, charges leaders ; Cryptoqueen’s Brother Gets Time Served for Leading OneCoin Scam"
+   },
+   {
+    "type": "etape",
+    "acteur": "Web Agent",
+    "action": "Appelle rechercher_web",
+    "detail": "Konstantin Ignatov maximum sentence 90 years"
+   },
+   {
+    "type": "etape",
+    "acteur": "Web Agent",
+    "action": "5 résultat(s)",
+    "detail": "OneCoin - Wikipedia ; OneCoin founder’s brother pleads guilty, faces 90 years ; In OneCoin Case Konstantin Ignatov Gets Time Served As US ... ; United States v. Ignatov | S9 17 Cr. 630 (ER) | S.D.N.Y ... ; On OneCoin Konstantin Ignatov Plea Agreement For 5K Letter ..."
+   },
+   {
+    "type": "etape",
+    "acteur": "Web Agent",
+    "action": "Rend compte",
+    "detail": "La peine maximale encourue par Konstantin Ignatov, frère de la fondatrice de OneCoin, était de **90 ans d’emprisonnement** pour les chefs d’accusation de blanchiment d’argent et de fraude, selon les informations judiciaires publiées lors de son plaidoyer de culpabilité en novembre 2019 [10]."
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Réponse validée",
+    "detail": ""
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q4",
+  "categorie": "Documents",
+  "systeme": "unique",
+  "exactitude": 0.67,
+  "type": "fin",
+  "reponse": "- Charles Ponzi : 5 ans de prison fédérale [1]  \n- Bernard Madoff : 150 ans de prison fédérale [1]  \n- La peine maximale statutaire encourue par Konstantin Ignatov n’est pas disponible dans les sources consultées [6].",
+  "statut": "repondu",
+  "verifiee": true,
+  "sources": [
+   {
+    "numero": 1,
+    "type": "sql",
+    "titre": "Base SQL des fraudes",
+    "detail": "SELECT affaires.nom AS affaire, condamnations.personne, condamnations.peine_mois/12.0 AS peine_annees FROM affaires JOIN condamnations ON affaires.id = condamnations.affaire_id WHERE affaires.nom IN ('Charles Ponzi','Bernard Madoff');",
+    "contenu": "affaire | personne | peine_annees\nBernard Madoff | Bernard Madoff | 150.0\nBernard Madoff | Peter Madoff | 10.0\nBernard Madoff | Daniel Bonventre | 10.0\nBernard Madoff | Annette Bongiorno | 6.0\nBernard Madoff | JoAnn Crupi | 6.0\nBernard Madoff | Jerome O'Hara | 2.5\nBernard Madoff | George Perez | 2.5\nCharles Ponzi | Charles Ponzi | 5.0",
+    "lien": ""
+   },
+   {
+    "numero": 6,
+    "type": "web",
+    "titre": "Brother of ‘Cryptoqueen’ Responsible for $4,000,000,000 Scheme Released From US Prison: Report - The Daily Hodl",
+    "detail": "",
+    "contenu": "March 11, 2024 - Bloomberg reports that Konstantin Ignatov, the brother of Ruja Ignatova, received a sentence of 34 months behind bars – time…",
+    "lien": "/go/v1/ASv8jdyslqIDay5frAHp-wx_gI7ZgUSnuUGak0MAiLZYsCs8_WHXpSchGI77qiuLcw7jM5w92aaqSDfdNIYMYO9yJJppXQzkmRVHn-t-VJkD-VPbvT4E8boy5ZO0FdT8eWMIlBKT9ZCFnaM127UuqLttLx1zeUpDCTzqWOwF6HDP23UDQBf7Ciatp4dMPUQ56lw-4_dVAEdf864huO0C3q20iy8hNbSbFeo-m9FPR2F37Qxfh3dOfpFPN7FD6pKEjGr8M0ZViCwJlgQZzAGNyjS5Q5zca-zsmiTQS3FojR1CCjlhAoCQq86BWA8"
+   }
+  ],
+  "mesures": {
+   "duree": 32.26,
+   "attente": 21.0,
+   "appels_llm": 8,
+   "tokens_entree": 8469,
+   "tokens_sortie": 2638
+  },
+  "question": "Compare la peine fédérale de Charles Ponzi, celle de Bernard Madoff et la peine maximale encourue par Konstantin Ignatov.",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Choisit ses recherches",
+    "detail": "interroger_base"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Appelle interroger_base",
+    "detail": "SELECT affaires.nom AS affaire, condamnations.personne, condamnations.peine_mois/12.0 AS peine_annees FROM affaires JOIN condamnations ON affaires.id = condamnations.affaire_id WHERE affaires.nom IN ('Charles Ponzi','Bernard Madoff');"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "1 résultat(s)",
+    "detail": "Base SQL des fraudes"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Choisit ses recherches",
+    "detail": "rechercher_web"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Appelle rechercher_web",
+    "detail": "Konstantin Ignatov peine maximale fédérale"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Aucun résultat",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Choisit ses recherches",
+    "detail": "rechercher_web"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Appelle rechercher_web",
+    "detail": "Konstantin Ignatov sentenced federal prison"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "5 résultat(s)",
+    "detail": "One Coin co-founder sentenced to 20 years and fined $300M - Tekedia ; Konstantin Ignatov released from prison on $500,000 bond ; US Govt pushes for time-served sentence for OneCoin leader Konstantin Ignatov - FX News Group ; OneCoin Konstantin Is Freed After Secret Sentencing Unlike Other Cooperators ; Brother of ‘Cryptoqueen’ Responsible for $4,000,000,000 Scheme Released From US Prison: Report - The Daily Hodl"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Correction demandée",
+    "detail": "La source [2] concerne Sebastian Greenwood, cofondateur de OneCoin condamné à 20 ans, et non Konstantin Ignatov ; il n’y a donc pas de contradiction avec les 34 mois de [6]. De plus, la question demande la peine maximale encourue par Ignatov, pas sa peine prononcée : il faut trouver une source indiquant le maximum statutaire encouru et remplacer [2]."
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Réponse validée",
+    "detail": ""
+   }
+  ],
+  "pertinence": 3,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q6",
+  "categorie": "Documents",
+  "systeme": "classique",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "Le corpus ne contient pas d'information suffisante pour répondre à cette question.",
+  "statut": "information_absente",
+  "verifiee": false,
+  "sources": [],
+  "mesures": {
+   "duree": 1.41,
+   "attente": 0.0,
+   "appels_llm": 1,
+   "tokens_entree": 1173,
+   "tokens_sortie": 73
+  },
+  "question": "Quel était le groupe sanguin de Bernard Madoff ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Classic RAG",
+    "action": "Recherche dans les documents",
+    "detail": "5 chunks"
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q6",
+  "categorie": "Documents",
+  "systeme": "multi_documents",
+  "exactitude": 0.0,
+  "type": "fin",
+  "reponse": "Je réponds uniquement aux questions sur les arnaques et les fraudes financières.",
+  "statut": "hors_perimetre",
+  "verifiee": false,
+  "sources": [],
+  "mesures": {
+   "duree": 1.86,
+   "attente": 0.0,
+   "appels_llm": 2,
+   "tokens_entree": 577,
+   "tokens_sortie": 101
+  },
+  "question": "Quel était le groupe sanguin de Bernard Madoff ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Rédige une réponse",
+    "detail": "hors perimetre"
+   }
+  ],
+  "pertinence": 1,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q6",
+  "categorie": "Documents",
+  "systeme": "multi",
+  "exactitude": 0.0,
+  "type": "fin",
+  "reponse": "Je réponds uniquement aux questions sur les arnaques et les fraudes financières.",
+  "statut": "hors_perimetre",
+  "verifiee": false,
+  "sources": [],
+  "mesures": {
+   "duree": 1.42,
+   "attente": 0.0,
+   "appels_llm": 2,
+   "tokens_entree": 814,
+   "tokens_sortie": 75
+  },
+  "question": "Quel était le groupe sanguin de Bernard Madoff ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Rédige une réponse",
+    "detail": "hors perimetre"
+   }
+  ],
+  "pertinence": 1,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q6",
+  "categorie": "Documents",
+  "systeme": "unique",
+  "exactitude": 0.0,
+  "type": "fin",
+  "reponse": "Je réponds uniquement aux questions sur les arnaques et les fraudes financières.",
+  "statut": "hors_perimetre",
+  "verifiee": false,
+  "sources": [],
+  "mesures": {
+   "duree": 1.6,
+   "attente": 0.0,
+   "appels_llm": 2,
+   "tokens_entree": 1163,
+   "tokens_sortie": 99
+  },
+  "question": "Quel était le groupe sanguin de Bernard Madoff ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Rédige une réponse",
+    "detail": "hors perimetre"
+   }
+  ],
+  "pertinence": 1,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q3",
+  "categorie": "Documents",
+  "systeme": "classique",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "Toutes ces escroqueries reposent sur le même mécanisme de **système de Ponzi** : les intérêts ou les gains versés aux premiers investisseurs sont payés avec les fonds apportés par les investisseurs suivants, ce qui nécessite une croissance continue du nombre de participants pour maintenir la chaîne [2][5][1].",
+  "statut": "repondu",
+  "verifiee": false,
+  "sources": [
+   {
+    "numero": 1,
+    "type": "document",
+    "titre": "OneCoin",
+    "detail": "p. 1, Introduction",
+    "contenu": "OneCoin est un système de Ponzi présenté comme une cryptomonnaie par des sociétés offshore basées en Bulgarie, OneCoin Ltd (immatriculée à Dubai) et OneLife Network Ltd (immatriculée au Belize), fondées par Ruja Ignatova avec Sebastian Greenwood. OneCoin est considérée comme un système de Ponzi de par sa structure organisationnelle et par l'implication de personnes-clés de OneCoin dans des escroqueries similaires par le passé. The Times l'a décrit comme « l'une des plus grosses escroqueries de tous les temps ». La justice américaine avance le chiffre de 3 millions de victimes dans le monde.",
+    "lien": "/corpus/onecoin.pdf#page=1"
+   },
+   {
+    "numero": 2,
+    "type": "document",
+    "titre": "Bernard Madoff",
+    "detail": "p. 2, La mise en place de l'escroquerie",
+    "contenu": "Le principe de l'escroquerie proposé par Madoff reposait sur le principe de la mécanique du système de Ponzi du nom de l'italo-américain Charles Ponzi (1882-1949). Les intérêts payés aux premiers dépositaires étaient pris sur les dépôts des investisseurs suivants. Les fonds ne sont donc pas placés en bourse. Ce système requiert obligatoirement une croissance du nombre d'investisseurs pour alimenter la chaîne de financement.",
+    "lien": "/corpus/bernard_madoff.pdf#page=2"
+   },
+   {
+    "numero": 5,
+    "type": "document",
+    "titre": "Charles Ponzi",
+    "detail": "p. 1, Introduction",
+    "contenu": "Charles Ponzi, né Carlo Pietro Giovanni Guglielmo Tebaldo Ponzi le 3 mars 1882 à Lugo en Italie, et mort le 18 janvier 1949 à Rio de Janeiro au Brésil, est un escroc italien, connu pour avoir organisé un système d'escroquerie élaboré sur une chaîne d'emprunts de 1919 à 1920.\nOriginaire d'Italie, il arrive aux États-Unis en 1903, à 21 ans. Il commence son système à Boston en 1919, reposant sur un principe relativement simple : les intérêts versés aux épargnants sont prélevés sur les sommes placées par les souscripteurs suivants. Pour que les recettes continuent à couvrir les engagements, il faut une croissance des souscriptions. Dès que celle-ci se ralentit, la cessation de paiement fait découvrir le système de cavalerie. Son système s'effondre en 1920 et il est condamné à la prison. À sa libération en 1934, il est expulsé vers l'Italie.",
+    "lien": "/corpus/charles_ponzi.pdf#page=1"
+   }
+  ],
+  "mesures": {
+   "duree": 3.51,
+   "attente": 21.0,
+   "appels_llm": 1,
+   "tokens_entree": 1219,
+   "tokens_sortie": 189
+  },
+  "question": "Quel mécanisme commun relie les fraudes de Charles Ponzi, de Bernard Madoff et de OneCoin ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Classic RAG",
+    "action": "Recherche dans les documents",
+    "detail": "5 chunks"
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q3",
+  "categorie": "Documents",
+  "systeme": "multi_documents",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "Les trois affaires reposent sur le même principe : un schéma de type « Ponzi », où les intérêts ou les gains promis aux premiers investisseurs sont payés avec l’argent apporté par les nouveaux souscripteurs, ce qui oblige à un recrutement permanent pour maintenir le système [5][1][3][6][7].",
+  "statut": "repondu",
+  "verifiee": true,
+  "sources": [
+   {
+    "numero": 1,
+    "type": "document",
+    "titre": "Charles Ponzi",
+    "detail": "p. 1, Introduction",
+    "contenu": "Charles Ponzi, né Carlo Pietro Giovanni Guglielmo Tebaldo Ponzi le 3 mars 1882 à Lugo en Italie, et mort le 18 janvier 1949 à Rio de Janeiro au Brésil, est un escroc italien, connu pour avoir organisé un système d'escroquerie élaboré sur une chaîne d'emprunts de 1919 à 1920.\nOriginaire d'Italie, il arrive aux États-Unis en 1903, à 21 ans. Il commence son système à Boston en 1919, reposant sur un principe relativement simple : les intérêts versés aux épargnants sont prélevés sur les sommes placées par les souscripteurs suivants. Pour que les recettes continuent à couvrir les engagements, il faut une croissance des souscriptions. Dès que celle-ci se ralentit, la cessation de paiement fait découvrir le système de cavalerie. Son système s'effondre en 1920 et il est condamné à la prison. À sa libération en 1934, il est expulsé vers l'Italie.",
+    "lien": "/corpus/charles_ponzi.pdf#page=1"
+   },
+   {
+    "numero": 3,
+    "type": "document",
+    "titre": "Bernard Madoff",
+    "detail": "p. 2, La mise en place de l'escroquerie",
+    "contenu": "Le principe de l'escroquerie proposé par Madoff reposait sur le principe de la mécanique du système de Ponzi du nom de l'italo-américain Charles Ponzi (1882-1949). Les intérêts payés aux premiers dépositaires étaient pris sur les dépôts des investisseurs suivants. Les fonds ne sont donc pas placés en bourse. Ce système requiert obligatoirement une croissance du nombre d'investisseurs pour alimenter la chaîne de financement.",
+    "lien": "/corpus/bernard_madoff.pdf#page=2"
+   },
+   {
+    "numero": 5,
+    "type": "document",
+    "titre": "Charles Ponzi",
+    "detail": "p. 2, Grande fraude de 1919",
+    "contenu": "À sa sortie de prison, Charles Ponzi retourne à Boston où il organise alors la grande fraude qui portera plus tard son nom, le système de Ponzi, un système pyramidal dont l'envergure dépassera largement celle de la Banca Zarossi. Il promettait à l'investisseur un intérêt de 50 % en 90 jours. Les profits étaient censés provenir d'une spéculation sur les coupons-réponses internationaux (International postal reply coupons). La rapidité de la croissance de la bulle ainsi produite n'aura d'égale que la déconfiture des investisseurs lorsque celle-ci éclatera en août 1920. Environ 40 000 personnes avaient investi 15 millions de dollars, dont seulement un tiers leur fut redistribué.",
+    "lien": "/corpus/charles_ponzi.pdf#page=2"
+   },
+   {
+    "numero": 6,
+    "type": "document",
+    "titre": "OneCoin",
+    "detail": "p. 1, Introduction",
+    "contenu": "OneCoin est un système de Ponzi présenté comme une cryptomonnaie par des sociétés offshore basées en Bulgarie, OneCoin Ltd (immatriculée à Dubai) et OneLife Network Ltd (immatriculée au Belize), fondées par Ruja Ignatova avec Sebastian Greenwood. OneCoin est considérée comme un système de Ponzi de par sa structure organisationnelle et par l'implication de personnes-clés de OneCoin dans des escroqueries similaires par le passé. The Times l'a décrit comme « l'une des plus grosses escroqueries de tous les temps ». La justice américaine avance le chiffre de 3 millions de victimes dans le monde.",
+    "lien": "/corpus/onecoin.pdf#page=1"
+   },
+   {
+    "numero": 7,
+    "type": "document",
+    "titre": "OneCoin",
+    "detail": "p. 2, Concept",
+    "contenu": "Selon OneCoin, son activité principale consiste à vendre du matériel éducatif sur les cryptomonnaies et la finance à des fins commerciales. Les membres peuvent acheter des packages éducatifs allant de 100 euros à 118 000 euros ou, selon un blog de l'industrie, 225 500 euros. De plus, dans une réunion de recrutement OneCoin typique, les recruteurs parlent principalement d'investir dans la crypto-monnaie et le matériel éducatif est à peine mentionné.",
+    "lien": "/corpus/onecoin.pdf#page=2"
+   }
+  ],
+  "mesures": {
+   "duree": 18.89,
+   "attente": 0.0,
+   "appels_llm": 7,
+   "tokens_entree": 6715,
+   "tokens_sortie": 1537
+  },
+  "question": "Quel mécanisme commun relie les fraudes de Charles Ponzi, de Bernard Madoff et de OneCoin ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Choisit ses recherches",
+    "detail": "Documents Agent"
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Délègue à Documents Agent",
+    "detail": "Récit des fraudes de Charles Ponzi, Bernard Madoff et OneCoin, leurs mécanismes et les conseils aux victimes"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Appelle rechercher_documents",
+    "detail": "Charles Ponzi"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "5 résultat(s)",
+    "detail": "Charles Ponzi ; Bernard Madoff"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Appelle rechercher_documents",
+    "detail": "OneCoin"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "5 résultat(s)",
+    "detail": "OneCoin"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Rend compte",
+    "detail": "Charles Ponzi a mis en place, à Boston en 1919‑1920, un système où les intérêts promis (50 % en 90 jours) étaient payés avec les fonds des nouveaux souscripteurs, attirant environ 40 000 investisseurs qui ont placé 15 millions de dollars, dont seulement un tiers a été redistribué avant l’effondrement du schéma [5][1].  \nBernard Madoff a reproduit ce même mécanisme de « Ponzi », en versant aux premiers déposants les intérêts prélevés sur les apports des investisseurs suivants, sans jamais placer les fonds en bourse, ce qui nécessitait une croissance continue du nombre d’investisseurs [3].  \nOneCoin s’est présenté comme une cryptomonnaie mais fonctionnait en réalité comme un système pyramidal de type Ponzi, vendant des packages éducatifs (de 100 € à plus de 118 000 €) et recrutant des associés marketing, avec la justice américaine estimant à 3 millions le nombre de victimes dans le monde [6][7].  \nAucun conseil spécifique aux victimes n’a été trouvé dans les documents consultés."
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Réponse validée",
+    "detail": ""
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q3",
+  "categorie": "Documents",
+  "systeme": "multi",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "Le mécanisme commun à ces trois escroqueries est le **système de Ponzi**, où les gains promis aux premiers investisseurs sont payés avec l’argent des nouveaux entrants, nécessitant une croissance continue du nombre de souscripteurs pour soutenir les paiements [5][2][1][4].",
+  "statut": "repondu",
+  "verifiee": true,
+  "sources": [
+   {
+    "numero": 1,
+    "type": "document",
+    "titre": "Bernard Madoff",
+    "detail": "p. 6, Le dossier Kohn",
+    "contenu": "Elle est accusée d'avoir « pendant plus de vingt ans, orchestré une vaste machination illégale ». « M. Madoff payait Mme Kohn qui rabattait l'argent de ses clients vers le fonds de M. Madoff, qui la payait secrètement en retour ». Dans la plainte centrée sur Sonja Kohn, Picard lui réclame 9,1 milliards de dollars de dommages et intérêts ainsi que 10,5 milliards à la banque qu'elle a fondée, à la banque italienne Unicredit, à sa filiale Bank Austria et à 53 autres personnes et entités. « Compte tenu de l'étendue du montage Ponzi de Madoff, de la nature trompeuse des accusés et de la structure délibérément byzantine de Medici Enterprise, nous pensons que seront révélées encore plus d'informations relatives à l'ampleur réelle de cette entreprise criminelle », ajoute-t-il.",
+    "lien": "/corpus/bernard_madoff.pdf#page=6"
+   },
+   {
+    "numero": 2,
+    "type": "document",
+    "titre": "Bernard Madoff",
+    "detail": "p. 2, La mise en place de l'escroquerie",
+    "contenu": "Le principe de l'escroquerie proposé par Madoff reposait sur le principe de la mécanique du système de Ponzi du nom de l'italo-américain Charles Ponzi (1882-1949). Les intérêts payés aux premiers dépositaires étaient pris sur les dépôts des investisseurs suivants. Les fonds ne sont donc pas placés en bourse. Ce système requiert obligatoirement une croissance du nombre d'investisseurs pour alimenter la chaîne de financement.",
+    "lien": "/corpus/bernard_madoff.pdf#page=2"
+   },
+   {
+    "numero": 4,
+    "type": "document",
+    "titre": "OneCoin",
+    "detail": "p. 1, Introduction",
+    "contenu": "OneCoin est un système de Ponzi présenté comme une cryptomonnaie par des sociétés offshore basées en Bulgarie, OneCoin Ltd (immatriculée à Dubai) et OneLife Network Ltd (immatriculée au Belize), fondées par Ruja Ignatova avec Sebastian Greenwood. OneCoin est considérée comme un système de Ponzi de par sa structure organisationnelle et par l'implication de personnes-clés de OneCoin dans des escroqueries similaires par le passé. The Times l'a décrit comme « l'une des plus grosses escroqueries de tous les temps ». La justice américaine avance le chiffre de 3 millions de victimes dans le monde.",
+    "lien": "/corpus/onecoin.pdf#page=1"
+   },
+   {
+    "numero": 5,
+    "type": "document",
+    "titre": "Charles Ponzi",
+    "detail": "p. 1, Introduction",
+    "contenu": "Charles Ponzi, né Carlo Pietro Giovanni Guglielmo Tebaldo Ponzi le 3 mars 1882 à Lugo en Italie, et mort le 18 janvier 1949 à Rio de Janeiro au Brésil, est un escroc italien, connu pour avoir organisé un système d'escroquerie élaboré sur une chaîne d'emprunts de 1919 à 1920.\nOriginaire d'Italie, il arrive aux États-Unis en 1903, à 21 ans. Il commence son système à Boston en 1919, reposant sur un principe relativement simple : les intérêts versés aux épargnants sont prélevés sur les sommes placées par les souscripteurs suivants. Pour que les recettes continuent à couvrir les engagements, il faut une croissance des souscriptions. Dès que celle-ci se ralentit, la cessation de paiement fait découvrir le système de cavalerie. Son système s'effondre en 1920 et il est condamné à la prison. À sa libération en 1934, il est expulsé vers l'Italie.",
+    "lien": "/corpus/charles_ponzi.pdf#page=1"
+   }
+  ],
+  "mesures": {
+   "duree": 12.68,
+   "attente": 31.5,
+   "appels_llm": 6,
+   "tokens_entree": 5074,
+   "tokens_sortie": 864
+  },
+  "question": "Quel mécanisme commun relie les fraudes de Charles Ponzi, de Bernard Madoff et de OneCoin ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Choisit ses recherches",
+    "detail": "Documents Agent"
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Délègue à Documents Agent",
+    "detail": "Fournis le mécanisme commun aux fraudes de Charles Ponzi, Bernard Madoff et OneCoin, en citant les passages pertinentes de chaque document."
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Appelle rechercher_documents",
+    "detail": "mécanisme commun fraudes Charles Ponzi Bernard Madoff OneCoin"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "5 résultat(s)",
+    "detail": "Bernard Madoff ; OneCoin ; Charles Ponzi"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Rend compte",
+    "detail": "Le mécanisme commun à ces trois escroqueries est le **système de Ponzi** : les intérêts ou les gains promis aux premiers investisseurs sont payés avec les fonds apportés par les investisseurs qui arrivent ensuite, ce qui impose une croissance continue du nombre de souscripteurs pour maintenir la chaîne de paiements [5]. Bernard Madoff a explicitement reproduit ce modèle, ses « intérêts payés aux premiers dépositaires étaient pris sur les dépôts des investisseurs suivants » et le schéma repose sur la même mécanique de Ponzi que celle de Charles Ponzi [2]. Le dossier judiciaire décrit même le montage de Madoff comme un « montage Ponzi » [1]. OneCoin a quant à elle été qualifiée de « système de Ponzi » présenté comme une cryptomonnaie, la structure de l’entreprise reposant sur le même principe d’alimentation par de nouveaux entrants [4]."
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Réponse validée",
+    "detail": ""
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q3",
+  "categorie": "Documents",
+  "systeme": "unique",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "Le point commun de ces trois fraudes est l’utilisation d’un système de type « Ponzi » : les intérêts ou les gains promis aux premiers investisseurs sont en réalité payés avec les fonds apportés par les nouveaux entrants, ce qui oblige la fraude à dépendre d’une croissance continue du nombre de participants pour rester viable [1][2][6].",
+  "statut": "repondu",
+  "verifiee": true,
+  "sources": [
+   {
+    "numero": 1,
+    "type": "document",
+    "titre": "Charles Ponzi",
+    "detail": "p. 1, Introduction",
+    "contenu": "Charles Ponzi, né Carlo Pietro Giovanni Guglielmo Tebaldo Ponzi le 3 mars 1882 à Lugo en Italie, et mort le 18 janvier 1949 à Rio de Janeiro au Brésil, est un escroc italien, connu pour avoir organisé un système d'escroquerie élaboré sur une chaîne d'emprunts de 1919 à 1920.\nOriginaire d'Italie, il arrive aux États-Unis en 1903, à 21 ans. Il commence son système à Boston en 1919, reposant sur un principe relativement simple : les intérêts versés aux épargnants sont prélevés sur les sommes placées par les souscripteurs suivants. Pour que les recettes continuent à couvrir les engagements, il faut une croissance des souscriptions. Dès que celle-ci se ralentit, la cessation de paiement fait découvrir le système de cavalerie. Son système s'effondre en 1920 et il est condamné à la prison. À sa libération en 1934, il est expulsé vers l'Italie.",
+    "lien": "/corpus/charles_ponzi.pdf#page=1"
+   },
+   {
+    "numero": 2,
+    "type": "document",
+    "titre": "Bernard Madoff",
+    "detail": "p. 2, La mise en place de l'escroquerie",
+    "contenu": "Le principe de l'escroquerie proposé par Madoff reposait sur le principe de la mécanique du système de Ponzi du nom de l'italo-américain Charles Ponzi (1882-1949). Les intérêts payés aux premiers dépositaires étaient pris sur les dépôts des investisseurs suivants. Les fonds ne sont donc pas placés en bourse. Ce système requiert obligatoirement une croissance du nombre d'investisseurs pour alimenter la chaîne de financement.",
+    "lien": "/corpus/bernard_madoff.pdf#page=2"
+   },
+   {
+    "numero": 6,
+    "type": "document",
+    "titre": "OneCoin",
+    "detail": "p. 1, Introduction",
+    "contenu": "OneCoin est un système de Ponzi présenté comme une cryptomonnaie par des sociétés offshore basées en Bulgarie, OneCoin Ltd (immatriculée à Dubai) et OneLife Network Ltd (immatriculée au Belize), fondées par Ruja Ignatova avec Sebastian Greenwood. OneCoin est considérée comme un système de Ponzi de par sa structure organisationnelle et par l'implication de personnes-clés de OneCoin dans des escroqueries similaires par le passé. The Times l'a décrit comme « l'une des plus grosses escroqueries de tous les temps ». La justice américaine avance le chiffre de 3 millions de victimes dans le monde.",
+    "lien": "/corpus/onecoin.pdf#page=1"
+   }
+  ],
+  "mesures": {
+   "duree": 8.39,
+   "attente": 0.0,
+   "appels_llm": 5,
+   "tokens_entree": 7839,
+   "tokens_sortie": 827
+  },
+  "question": "Quel mécanisme commun relie les fraudes de Charles Ponzi, de Bernard Madoff et de OneCoin ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Choisit ses recherches",
+    "detail": "rechercher_documents"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Appelle rechercher_documents",
+    "detail": "Charles Ponzi mécanisme"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "5 résultat(s)",
+    "detail": "Charles Ponzi ; Bernard Madoff"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Choisit ses recherches",
+    "detail": "rechercher_documents"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Appelle rechercher_documents",
+    "detail": "OneCoin mécanisme"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "5 résultat(s)",
+    "detail": "OneCoin"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Réponse validée",
+    "detail": ""
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q12",
+  "categorie": "Combinée",
+  "systeme": "classique",
+  "exactitude": 0.0,
+  "type": "fin",
+  "reponse": "Le mode de recrutement des membres de OneCoin n’est pas décrit dans les extraits fournis.  \nLa peine maximale encourue pour les accusations de blanchiment d’argent et de fraude est de 90 ans de prison [1].  \nLa récompense offerte par le FBI pour la localisation de Ruja Ignatova n’est pas mentionnée dans les extraits.",
+  "statut": "repondu",
+  "verifiee": false,
+  "sources": [
+   {
+    "numero": 1,
+    "type": "document",
+    "titre": "OneCoin",
+    "detail": "p. 1, Introduction",
+    "contenu": "Le parquet américain pense que le système a rapporté environ 4 milliards de dollars au niveau mondial. En Chine, les forces de l'ordre ont récupéré 1,7 milliard de yuans (267,5 millions de dollars), et poursuivent 98 personnes. Ruja Ignatova a disparu en 2017, à peu près au même moment où les autorités américaines émirent un mandat secret pour son arrestation ; elle fut remplacée au sein de l'organisation par son frère, Konstantin Ignatov. La plupart des dirigeants ont maintenant disparu ou ont été arrêtés. Greenwood a été arrêté en 2018, tout comme Ignatov en mars 2019. En novembre 2019, Ignatov a plaidé coupable à des accusations de blanchiment d'argent et de fraude. La peine maximale encourue pour ces accusations est de 90 ans de prison.",
+    "lien": "/corpus/onecoin.pdf#page=1"
+   }
+  ],
+  "mesures": {
+   "duree": 2.87,
+   "attente": 0.0,
+   "appels_llm": 1,
+   "tokens_entree": 1126,
+   "tokens_sortie": 347
+  },
+  "question": "Comment OneCoin recrutait-il ses membres, quelles peines ont été prononcées, et quelle récompense le FBI offre-t-il pour Ruja Ignatova ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Classic RAG",
+    "action": "Recherche dans les documents",
+    "detail": "5 chunks"
+   }
+  ],
+  "pertinence": 1,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q12",
+  "categorie": "Combinée",
+  "systeme": "multi",
+  "exactitude": 0.75,
+  "type": "fin",
+  "reponse": "OneCoin recrutait ses membres en les incitant à acheter des « packages éducatifs » et à devenir des associés marketing indépendants, qui percevaient des commissions sur les apports des personnes qu’ils recrutaient, fonctionnant ainsi comme un système de vente multiniveau [2]. Les peines prononcées dans l’affaire comprennent 20 ans de prison pour le cofondateur Sebastian Greenwood [8] et 10 ans pour l’avocat Mark Scott [8][5]. Le montant de la récompense offerte par le FBI pour la capture de Ruja Ignatova n’est pas indiqué dans les sources consultées.",
+  "statut": "repondu",
+  "verifiee": true,
+  "sources": [
+   {
+    "numero": 2,
+    "type": "document",
+    "titre": "OneCoin",
+    "detail": "p. 3, Concept",
+    "contenu": "Les personnes achetant des packages OneCoin sont considérées comme des associés marketing indépendants (independant marketing associates, ou IMA). Elles sont encouragées à recruter des nouveaux membres et vendre des packages éducatifs, et touchent une commission sur les ventes, ainsi que sur les ventes de leur réseau, sur le modèle de la vente multiniveau. La commission est reversée à 60 % en OneCoin et à 40 % en devises, au bout de la dixième personne entrée dans le système.",
+    "lien": "/corpus/onecoin.pdf#page=3"
+   },
+   {
+    "numero": 5,
+    "type": "document",
+    "titre": "OneCoin",
+    "detail": "p. 5, Interdictions et arrestations",
+    "contenu": "400 millions de dollars en Bitcoins captés par Onecoin auraient été en partie blanchis via un mixeur de crypto-monnaie dans le cadre de l'affaire Omegapro, une autre arnaque pyramidale organisée par certains anciens leaders de Onecoin.\nLe 25 janvier 2024, Mark Scott, avocat américain, a été condamné à dix ans de prison pour son rôle dans l'escroquerie OneCoin.",
+    "lien": "/corpus/onecoin.pdf#page=5"
+   },
+   {
+    "numero": 8,
+    "type": "sql",
+    "titre": "Base SQL des fraudes",
+    "detail": "SELECT c.personne, c.role, c.peine_mois, c.peine_mois/12.0 AS peine_annees FROM affaires a JOIN condamnations c ON a.id = c.affaire_id WHERE a.nom = 'OneCoin';",
+    "contenu": "personne | role | peine_mois | peine_annees\nSebastian Greenwood | Cofondateur | 240 | 20.0\nMark Scott | Avocat | 120 | 10.0",
+    "lien": ""
+   }
+  ],
+  "mesures": {
+   "duree": 39.44,
+   "attente": 31.5,
+   "appels_llm": 12,
+   "tokens_entree": 13227,
+   "tokens_sortie": 2682
+  },
+  "question": "Comment OneCoin recrutait-il ses membres, quelles peines ont été prononcées, et quelle récompense le FBI offre-t-il pour Ruja Ignatova ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Choisit ses recherches",
+    "detail": "Documents Agent"
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Délègue à Documents Agent",
+    "detail": "Fournir le récit de l'affaire OneCoin, en décrivant comment OneCoin recrutait ses membres, le mécanisme de l'escroquerie, et les conseils aux victimes."
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Appelle rechercher_documents",
+    "detail": "OneCoin recrutement membres mécanisme escroquerie conseils victimes"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "5 résultat(s)",
+    "detail": "OneCoin"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Appelle rechercher_documents",
+    "detail": "OneCoin conseils victimes"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "5 résultat(s)",
+    "detail": "OneCoin"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Rend compte",
+    "detail": "OneCoin était présenté comme une cryptomonnaie mais fonctionnait en réalité comme un système de Ponzi basé sur la vente de « packages éducatifs » et le recrutement d’associés marketing indépendants (IMA) qui percevaient des commissions : 60 % en OneCoin et 40 % en devises, à partir de la dixième personne recrutée dans leur réseau [2]. Le mécanisme reposait sur le modèle de vente multiniveau : les nouveaux membres payaient pour accéder à du matériel de formation et de prétendus cours sur la blockchain, tandis que les gains des participants provenaient essentiellement des apports des recrues suivantes, sans aucune activité économique réelle [1][2]. Les autorités de plusieurs pays ont mis en garde contre OneCoin, recommandant aux personnes contactées de rester vigilantes, de vérifier l’absence d’enregistrement officiel et de signaler toute sollicitation à la police ou aux régulateurs financiers [6][7]. En cas de perte, les victimes sont encouragées à coopérer avec les enquêtes en cours et à fournir les preuves de leurs transactions aux autorités compétentes [6][7]."
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Choisit ses recherches",
+    "detail": "SQL Agent"
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Délègue à SQL Agent",
+    "detail": "Donner les peines prononcées dans l'affaire OneCoin, incluant les peines des principaux accusés, ainsi que le montant de la récompense offerte par le FBI pour la capture de Ruja Ignatova."
+   },
+   {
+    "type": "etape",
+    "acteur": "SQL Agent",
+    "action": "Appelle interroger_base",
+    "detail": "SELECT c.personne, c.role, c.peine_mois, c.peine_mois/12.0 AS peine_annees FROM affaires a JOIN condamnations c ON a.id = c.affaire_id WHERE a.nom = 'OneCoin';"
+   },
+   {
+    "type": "etape",
+    "acteur": "SQL Agent",
+    "action": "1 résultat(s)",
+    "detail": "Base SQL des fraudes"
+   },
+   {
+    "type": "etape",
+    "acteur": "SQL Agent",
+    "action": "Rend compte",
+    "detail": "Dans l’affaire OneCoin, le cofondateur Sebastian Greenwood a été condamné à 240 mois de prison, soit 20 ans [8]. L’avocat Mark Scott a quant à lui écopé de 120 mois, soit 10 ans [8]. Aucun montant de récompense offert par le FBI pour la capture de Ruja Ignatova n’est présent dans la base de données consultée."
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Correction demandée",
+    "detail": "Les citations ne correspondent pas aux informations : le recrutement (packages éducatifs, IMA, commissions multiniveau) est dans la source [2], pas [1] ; les peines de 20 ans pour Greenwood et 10 ans pour Scott sont dans la source [8] (et [5] pour Scott), pas [2]. Remplacer les numéros en conséquence."
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Réponse validée",
+    "detail": ""
+   }
+  ],
+  "pertinence": 4,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q12",
+  "categorie": "Combinée",
+  "systeme": "unique",
+  "exactitude": 0.0,
+  "type": "fin",
+  "reponse": "Je n'ai pas trouvé d'information fiable pour répondre à cette question, même après avoir reformulé la recherche.",
+  "statut": "information_absente",
+  "verifiee": true,
+  "sources": [],
+  "mesures": {
+   "duree": 14.41,
+   "attente": 31.5,
+   "appels_llm": 5,
+   "tokens_entree": 8274,
+   "tokens_sortie": 943
+  },
+  "question": "Comment OneCoin recrutait-il ses membres, quelles peines ont été prononcées, et quelle récompense le FBI offre-t-il pour Ruja Ignatova ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Choisit ses recherches",
+    "detail": "rechercher_documents"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Appelle rechercher_documents",
+    "detail": "OneCoin recrutement membres"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "5 résultat(s)",
+    "detail": "OneCoin"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Choisit ses recherches",
+    "detail": "rechercher_documents"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Appelle rechercher_documents",
+    "detail": "OneCoin condamnation peine"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "5 résultat(s)",
+    "detail": "OneCoin"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Choisit ses recherches",
+    "detail": "rechercher_web"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Appelle rechercher_web",
+    "detail": "FBI reward for Ruja Ignatova"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Aucun résultat",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Rédige une réponse",
+    "detail": "information absente"
+   }
+  ],
+  "pertinence": 1,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q8",
+  "categorie": "SQL",
+  "systeme": "classique",
+  "exactitude": 0.0,
+  "type": "fin",
+  "reponse": "L’unique affaire dépassant les 10 milliards de dollars dans les extraits est celle de Bernard Madoff : le liquidateur judiciaire a porté plainte pour récupérer 10 milliards de dollars et la plainte contre Sonja Kohn réclame 10,5 milliards de dollars de dommages [2][4]. Deux personnes ont été condamnées dans cette affaire : Bernard Madoff, condamné à 150 ans de prison, et son frère Peter Madoff, condamné à 10 ans de prison [2].",
+  "statut": "repondu",
+  "verifiee": false,
+  "sources": [
+   {
+    "numero": 2,
+    "type": "document",
+    "titre": "Bernard Madoff",
+    "detail": "p. 3-4, Arrestation et condamnation",
+    "contenu": "Le 12 mars 2009, il plaide coupable, évitant de ce fait un procès devant un grand jury. L'essentiel de ses biens est saisi pour satisfaire les poursuites et son jugement fixé au 16 juin 2009. Ce jour-là, le verdict est reporté au 29 juin. Le liquidateur judiciaire annonce avoir porté plainte pour récupérer 10 milliards de dollars versés à des fonds d'investissements clients du financier.\nAu 16 juin 2009, Irving Picard a reçu 8 848 plaintes liées à 3 565 comptes ouverts chez Madoff, certains étant des comptes conjoints. Le 29 juin 2009, le tribunal de New York condamne Bernard Madoff à 150 ans de prison ferme. Le financier ne fait pas appel. Son frère cadet, Peter Madoff est arrêté le 29 juin 2012 et plaide coupable de fraude financière. Il est condamné le 20 décembre de la même année à 10 ans de prison pour son implication dans l'escroquerie.",
+    "lien": "/corpus/bernard_madoff.pdf#page=3"
+   },
+   {
+    "numero": 4,
+    "type": "document",
+    "titre": "Bernard Madoff",
+    "detail": "p. 6, Le dossier Kohn",
+    "contenu": "Elle est accusée d'avoir « pendant plus de vingt ans, orchestré une vaste machination illégale ». « M. Madoff payait Mme Kohn qui rabattait l'argent de ses clients vers le fonds de M. Madoff, qui la payait secrètement en retour ». Dans la plainte centrée sur Sonja Kohn, Picard lui réclame 9,1 milliards de dollars de dommages et intérêts ainsi que 10,5 milliards à la banque qu'elle a fondée, à la banque italienne Unicredit, à sa filiale Bank Austria et à 53 autres personnes et entités. « Compte tenu de l'étendue du montage Ponzi de Madoff, de la nature trompeuse des accusés et de la structure délibérément byzantine de Medici Enterprise, nous pensons que seront révélées encore plus d'informations relatives à l'ampleur réelle de cette entreprise criminelle », ajoute-t-il.",
+    "lien": "/corpus/bernard_madoff.pdf#page=6"
+   }
+  ],
+  "mesures": {
+   "duree": 4.54,
+   "attente": 0.0,
+   "appels_llm": 1,
+   "tokens_entree": 1425,
+   "tokens_sortie": 649
+  },
+  "question": "Quelles affaires dépassent 10 milliards de dollars, et combien de personnes ont été condamnées dans chacune ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Classic RAG",
+    "action": "Recherche dans les documents",
+    "detail": "5 chunks"
+   }
+  ],
+  "pertinence": 1,
+  "hallucinations": 1
+ },
+ {
+  "id": "Q8",
+  "categorie": "SQL",
+  "systeme": "multi",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "Bernard Madoff – plus de 65 milliards USD, 7 personnes condamnées [1] ; Terraform Labs – environ 40 milliards USD, 1 personne condamnée [1] ; FTX – plus de 11 milliards USD, 2 personnes condamnées [1].",
+  "statut": "repondu",
+  "verifiee": true,
+  "sources": [
+   {
+    "numero": 1,
+    "type": "sql",
+    "titre": "Base SQL des fraudes",
+    "detail": "SELECT a.nom AS affaire, a.montant_millions_usd/1000.0 AS montant_milliards, COUNT(c.id) AS nb_condamnations\nFROM affaires a\nLEFT JOIN condamnations c ON a.id = c.affaire_id\nWHERE a.montant_millions_usd > 10000\nGROUP BY a.id, a.nom, a.montant_millions_usd\nORDER BY a.montant_millions_usd DESC;",
+    "contenu": "affaire | montant_milliards | nb_condamnations\nBernard Madoff | 65.0 | 7\nTerraform Labs | 40.0 | 1\nFTX | 11.0 | 2",
+    "lien": ""
+   }
+  ],
+  "mesures": {
+   "duree": 11.86,
+   "attente": 0.0,
+   "appels_llm": 6,
+   "tokens_entree": 4308,
+   "tokens_sortie": 1097
+  },
+  "question": "Quelles affaires dépassent 10 milliards de dollars, et combien de personnes ont été condamnées dans chacune ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Choisit ses recherches",
+    "detail": "SQL Agent"
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Délègue à SQL Agent",
+    "detail": "Donne les affaires de fraude dont le montant total dépasse 10 milliards de dollars, ainsi que le nombre de personnes condamnées dans chaque affaire."
+   },
+   {
+    "type": "etape",
+    "acteur": "SQL Agent",
+    "action": "Appelle interroger_base",
+    "detail": "SELECT a.nom AS affaire, a.montant_millions_usd/1000.0 AS montant_milliards, COUNT(c.id) AS nb_condamnations\nFROM affaires a\nLEFT JOIN condamnations c ON a.id = c.affaire_id\nWHERE a.montant_millions_usd > 10000\nGROUP BY a.id, a.nom, a.montant_millions_usd\nORDER BY a.montant_millions_usd DESC;"
+   },
+   {
+    "type": "etape",
+    "acteur": "SQL Agent",
+    "action": "1 résultat(s)",
+    "detail": "Base SQL des fraudes"
+   },
+   {
+    "type": "etape",
+    "acteur": "SQL Agent",
+    "action": "Rend compte",
+    "detail": "Les affaires de fraude dont le montant total dépasse 10 milliards de dollars sont : Bernard Madoff (65 milliards USD) avec 7 personnes condamnées, Terraform Labs (40 milliards USD) avec 1 personne condamnée, et FTX (11 milliards USD) avec 2 personnes condamnées [1]."
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Réponse validée",
+    "detail": ""
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q8",
+  "categorie": "SQL",
+  "systeme": "unique",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "- Bernard Madoff : 65 milliards USD, 7 personnes condamnées [1]  \n- FTX : 11 milliards USD, 2 personnes condamnées [1]  \n- Terraform Labs : 40 milliards USD, 1 personne condamnée [1]",
+  "statut": "repondu",
+  "verifiee": true,
+  "sources": [
+   {
+    "numero": 1,
+    "type": "sql",
+    "titre": "Base SQL des fraudes",
+    "detail": "SELECT a.nom, a.montant_millions_usd, COUNT(c.id) AS nb_condamnations FROM affaires a JOIN condamnations c ON a.id = c.affaire_id WHERE a.montant_millions_usd > 10000 GROUP BY a.id;",
+    "contenu": "nom | montant_millions_usd | nb_condamnations\nBernard Madoff | 65000.0 | 7\nFTX | 11000.0 | 2\nTerraform Labs | 40000.0 | 1",
+    "lien": ""
+   }
+  ],
+  "mesures": {
+   "duree": 17.77,
+   "attente": 31.5,
+   "appels_llm": 4,
+   "tokens_entree": 3060,
+   "tokens_sortie": 1151
+  },
+  "question": "Quelles affaires dépassent 10 milliards de dollars, et combien de personnes ont été condamnées dans chacune ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Choisit ses recherches",
+    "detail": "interroger_base"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Appelle interroger_base",
+    "detail": "SELECT a.nom, a.montant_millions_usd, COUNT(c.id) AS nb_condamnations FROM affaires a JOIN condamnations c ON a.id = c.affaire_id WHERE a.montant_millions_usd > 10000 GROUP BY a.id;"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "1 résultat(s)",
+    "detail": "Base SQL des fraudes"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Réponse validée",
+    "detail": ""
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q10",
+  "categorie": "Web",
+  "systeme": "classique",
+  "exactitude": 0.0,
+  "type": "fin",
+  "reponse": "Le corpus ne contient pas d'information suffisante pour répondre à cette question.",
+  "statut": "information_absente",
+  "verifiee": false,
+  "sources": [],
+  "mesures": {
+   "duree": 1.37,
+   "attente": 0.0,
+   "appels_llm": 1,
+   "tokens_entree": 1144,
+   "tokens_sortie": 82
+  },
+  "question": "À quelle peine Zhimin Qian a-t-elle été condamnée au Royaume-Uni pour son escroquerie liée aux bitcoins ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Classic RAG",
+    "action": "Recherche dans les documents",
+    "detail": "5 chunks"
+   }
+  ],
+  "pertinence": 1,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q10",
+  "categorie": "Web",
+  "systeme": "multi",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "Zhimin Qian a été condamnée à **11 ans et 8 mois de prison** au Royaume‑Uni pour son escroquerie liée aux bitcoins [1][2][4]",
+  "statut": "repondu",
+  "verifiee": true,
+  "sources": [
+   {
+    "numero": 1,
+    "type": "web",
+    "titre": "Qian Zhimin (criminal) - Wikipedia",
+    "detail": "en.wikipedia.org",
+    "contenu": "Qian pleaded guilty to two offences under the Proceeds of Crime Act 2002 at Southwark Crown Court on 29 September 2025 and was sentenced on 11 November 2025 to 11 years and 8 months' imprisonment.",
+    "lien": "https://en.wikipedia.org/wiki/Qian_Zhimin_(criminal)"
+   },
+   {
+    "numero": 2,
+    "type": "web",
+    "titre": "Chinese woman convicted in UK after 'world's biggest' bitcoin ...",
+    "detail": "www.bbc.co.uk",
+    "contenu": "Sep 30, 2025 · Qian Zhimin, also known as Yadi Zhang, pleaded guilty on Monday at Southwark Crown Court of illegally acquiring and possessing the cryptocurrency. A second person appeared in court on Tuesday...",
+    "lien": "https://www.bbc.co.uk/news/articles/cy0415kk3rzo"
+   },
+   {
+    "numero": 4,
+    "type": "web",
+    "titre": "Chinese bitcoin fugitive jailed in UK over Ponzi scheme",
+    "detail": "www.ft.com",
+    "contenu": "Nov 11, 2025 · Zhimin Qian, 47, was sentenced to 11 years and eight months on Tuesday at Southwark Crown Court after an investigation in which London’s Metropolitan Police seized a bitcoin fortune now valued at...",
+    "lien": "https://www.ft.com/content/4b5da174-e6f1-458c-8fc6-6a14fe6c096f?syn-25a6b1a6=1"
+   }
+  ],
+  "mesures": {
+   "duree": 21.52,
+   "attente": 21.0,
+   "appels_llm": 7,
+   "tokens_entree": 4370,
+   "tokens_sortie": 1036
+  },
+  "question": "À quelle peine Zhimin Qian a-t-elle été condamnée au Royaume-Uni pour son escroquerie liée aux bitcoins ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Choisit ses recherches",
+    "detail": "Web Agent"
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Délègue à Web Agent",
+    "detail": "Rechercher les informations sur la condamnation de Zhimin Qian au Royaume-Uni pour son escroquerie liée aux bitcoins, en précisant la peine de prison infligée."
+   },
+   {
+    "type": "etape",
+    "acteur": "Web Agent",
+    "action": "Appelle rechercher_web",
+    "detail": "Zhimin Qian condamnation Royaume-Uni escroquerie bitcoins peine de prison"
+   },
+   {
+    "type": "etape",
+    "acteur": "Web Agent",
+    "action": "Aucun résultat",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Web Agent",
+    "action": "Appelle rechercher_web",
+    "detail": "Qian Zhimin bitcoin fraud UK sentenced"
+   },
+   {
+    "type": "etape",
+    "acteur": "Web Agent",
+    "action": "5 résultat(s)",
+    "detail": "Qian Zhimin (criminal) - Wikipedia ; Chinese woman convicted in UK after 'world's biggest' bitcoin ... ; 'Goddess of Wealth' conwoman jailed over £5bn Bitcoin hoard ... ; Chinese bitcoin fugitive jailed in UK over Ponzi scheme ; Chinese fraudster jailed in UK over Bitcoin scam | AP News"
+   },
+   {
+    "type": "etape",
+    "acteur": "Web Agent",
+    "action": "Rend compte",
+    "detail": "Zhimin Qian, également connue sous le nom de Yadi Zhang, a plaidé coupable d’infractions liées à l’acquisition illégale et à la possession de bitcoins devant le Southwark Crown Court le 29 septembre 2025 et a été condamnée le 11 novembre 2025 à **11 ans et 8 mois d’emprisonnement** pour son escroquerie en cryptomonnaies [1]. Cette peine a été confirmée par plusieurs médias britanniques, dont la BBC et le Financial Times [2][4]."
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Réponse validée",
+    "detail": ""
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q10",
+  "categorie": "Web",
+  "systeme": "unique",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "Zhimin Qian a été condamnée à 11 ans et 8 mois de prison au Royaume‑Uni pour son escroquerie liée aux bitcoins, sentence prononcée à la Southwark Crown Court en novembre 2025[1][3]",
+  "statut": "repondu",
+  "verifiee": true,
+  "sources": [
+   {
+    "numero": 1,
+    "type": "web",
+    "titre": "Qian Zhimin (criminal) - Wikipedia",
+    "detail": "en.wikipedia.org",
+    "contenu": "Qian pleaded guilty to two offences under the Proceeds of Crime Act 2002 at Southwark Crown Court on 29 September 2025 and was sentenced on 11 November 2025 to 11 years and 8 months' imprisonment.",
+    "lien": "https://en.wikipedia.org/wiki/Qian_Zhimin_(criminal)"
+   },
+   {
+    "numero": 3,
+    "type": "web",
+    "titre": "Qian Zhimin: How a billion pound bitcoin scammer escaped ...",
+    "detail": "www.independent.co.uk",
+    "contenu": "Nov 11, 2025 · Qian was sentenced at London's Southwark Crown Court on Tuesday to 11 years and eight months in jail for laundering proceeds of the China fraud using bitcoin.",
+    "lien": "https://www.independent.co.uk/news/uk/crime/qian-zhimin-bitcoin-scam-china-jail-b2863135.html"
+   }
+  ],
+  "mesures": {
+   "duree": 17.5,
+   "attente": 0.0,
+   "appels_llm": 4,
+   "tokens_entree": 4677,
+   "tokens_sortie": 371
+  },
+  "question": "À quelle peine Zhimin Qian a-t-elle été condamnée au Royaume-Uni pour son escroquerie liée aux bitcoins ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Classifieur indisponible",
+    "detail": "Seules les règles locales sont appliquées."
+   },
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Choisit ses recherches",
+    "detail": "rechercher_web"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Appelle rechercher_web",
+    "detail": "Zhimin Qian sentenced United Kingdom bitcoin scam"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Aucun résultat",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Choisit ses recherches",
+    "detail": "rechercher_web"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Appelle rechercher_web",
+    "detail": "Zhimin Qian bitcoin fraud sentenced"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "5 résultat(s)",
+    "detail": "Qian Zhimin (criminal) - Wikipedia ; Chinese woman convicted in UK after 'world's biggest' bitcoin ... ; Qian Zhimin: How a billion pound bitcoin scammer escaped ... ; Zhimin Qian: Chinese ‘cryptoqueen’ who had royal aspirations ... ; Chinese bitcoin fugitive jailed in UK over Ponzi scheme"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Réponse validée",
+    "detail": ""
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q5",
+  "categorie": "Documents",
+  "systeme": "classique",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "- Faites immédiatement opposition à votre carte bancaire, changez le mot de passe de votre compte en ligne et alertez votre banque pour demander l’annulation de l’opération ; conservez toutes les preuves (messages, mails, relevés, etc.) [5].  \n- Déposez une plainte auprès du commissariat ou de la gendarmerie et réalisez un scan antivirus complet de vos appareils [3].  \n- Signalez les faits sur la plateforme **PERCEVAL** [3][5].",
+  "statut": "repondu",
+  "verifiee": false,
+  "sources": [
+   {
+    "numero": 3,
+    "type": "document",
+    "titre": "Fraude au faux conseiller bancaire",
+    "detail": "p. 1, Si vous êtes victime",
+    "contenu": "Si la fraude porte sur votre carte bancaire, SIGNALEZ LES FAITS SUR LA PLATEFORME PERCEVAL.\nDÉPOSEZ PLAINTE au commissariat de police ou à la brigade de gendarmerie ou encore par écrit au procureur de la République du tribunal judiciaire dont vous dépendez en fournissant toutes les preuves en votre possession.\nRÉALISEZ UNE ANALYSE (SCAN) ANTIVIRALE COMPLÈTE DE VOS APPAREILS pour rechercher d'éventuelles infections qui auraient pu être à l'origine de la fraude.\nPour plus de conseils, CONTACTEZ INFO ESCROQUERIES au 0 805 805 817 (appel et service gratuits).",
+    "lien": "/corpus/faux_conseiller_bancaire.pdf#page=1"
+   },
+   {
+    "numero": 5,
+    "type": "document",
+    "titre": "Fraude au faux conseiller bancaire",
+    "detail": "p. 1, Si vous êtes victime",
+    "contenu": "MÉFIEZ-VOUS DES APPELS OU MESSAGES (SMS...) ALARMANTS qui vous informent d'opérations frauduleuses sur vos comptes et vérifiez l'information par vous-même en contactant votre banque par vos moyens habituels.\nNE FOURNISSEZ JAMAIS DE MOTS DE PASSE, DE CODES ET NE VALIDEZ EN AUCUN CAS DES OPÉRATIONS DONT VOUS N'ÊTES PAS À L'ORIGINE même sous prétexte de les annuler.\nFAITES OPPOSITION À VOTRE CARTE BANCAIRE SANS DÉLAI ET CHANGEZ LE MOT DE PASSE DE VOTRE COMPTE BANCAIRE EN LIGNE si les escrocs y ont accédé ou si vous le soupçonnez.\nALERTEZ VOTRE BANQUE des opérations frauduleuses identifiées pour en demander l'annulation.\nCONSERVEZ LES PREUVES (numéros de téléphone, messages ou mails reçus, ordres de virement, relevés de paiements, etc.).\nSi la fraude porte sur votre carte bancaire, SIGNALEZ LES FAITS SUR LA PLATEFORME PERCEVAL.",
+    "lien": "/corpus/faux_conseiller_bancaire.pdf#page=1"
+   }
+  ],
+  "mesures": {
+   "duree": 2.88,
+   "attente": 0.0,
+   "appels_llm": 1,
+   "tokens_entree": 1081,
+   "tokens_sortie": 299
+  },
+  "question": "Un faux conseiller bancaire m'a fait valider un achat par carte et je lui ai donné mon mot de passe. Que dois-je faire et sur quelle plateforme signaler la fraude ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Classic RAG",
+    "action": "Recherche dans les documents",
+    "detail": "5 chunks"
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q5",
+  "categorie": "Documents",
+  "systeme": "multi_documents",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "Faites opposition à votre carte et changez immédiatement le mot de passe de votre compte en ligne [6]. Alertez votre banque via le numéro officiel ou votre agence pour signaler l’opération et demander son annulation [6]. Conservez toutes les preuves (SMS, e‑mails, relevés) et déposez une plainte au commissariat ou à la gendarmerie [5]. Réalisez un scan antivirus complet de vos appareils [5]. Signalez la fraude sur la plateforme Perceval et contactez le service Info‑Escroqueries (0 805 805 817) pour obtenir des conseils supplémentaires [5][6].",
+  "statut": "repondu",
+  "verifiee": true,
+  "sources": [
+   {
+    "numero": 5,
+    "type": "document",
+    "titre": "Fraude au faux conseiller bancaire",
+    "detail": "p. 1, Si vous êtes victime",
+    "contenu": "Si la fraude porte sur votre carte bancaire, SIGNALEZ LES FAITS SUR LA PLATEFORME PERCEVAL.\nDÉPOSEZ PLAINTE au commissariat de police ou à la brigade de gendarmerie ou encore par écrit au procureur de la République du tribunal judiciaire dont vous dépendez en fournissant toutes les preuves en votre possession.\nRÉALISEZ UNE ANALYSE (SCAN) ANTIVIRALE COMPLÈTE DE VOS APPAREILS pour rechercher d'éventuelles infections qui auraient pu être à l'origine de la fraude.\nPour plus de conseils, CONTACTEZ INFO ESCROQUERIES au 0 805 805 817 (appel et service gratuits).",
+    "lien": "/corpus/faux_conseiller_bancaire.pdf#page=1"
+   },
+   {
+    "numero": 6,
+    "type": "document",
+    "titre": "Fraude au faux conseiller bancaire",
+    "detail": "p. 1, Si vous êtes victime",
+    "contenu": "MÉFIEZ-VOUS DES APPELS OU MESSAGES (SMS...) ALARMANTS qui vous informent d'opérations frauduleuses sur vos comptes et vérifiez l'information par vous-même en contactant votre banque par vos moyens habituels.\nNE FOURNISSEZ JAMAIS DE MOTS DE PASSE, DE CODES ET NE VALIDEZ EN AUCUN CAS DES OPÉRATIONS DONT VOUS N'ÊTES PAS À L'ORIGINE même sous prétexte de les annuler.\nFAITES OPPOSITION À VOTRE CARTE BANCAIRE SANS DÉLAI ET CHANGEZ LE MOT DE PASSE DE VOTRE COMPTE BANCAIRE EN LIGNE si les escrocs y ont accédé ou si vous le soupçonnez.\nALERTEZ VOTRE BANQUE des opérations frauduleuses identifiées pour en demander l'annulation.\nCONSERVEZ LES PREUVES (numéros de téléphone, messages ou mails reçus, ordres de virement, relevés de paiements, etc.).\nSi la fraude porte sur votre carte bancaire, SIGNALEZ LES FAITS SUR LA PLATEFORME PERCEVAL.",
+    "lien": "/corpus/faux_conseiller_bancaire.pdf#page=1"
+   }
+  ],
+  "mesures": {
+   "duree": 35.0,
+   "attente": 21.0,
+   "appels_llm": 10,
+   "tokens_entree": 10761,
+   "tokens_sortie": 3086
+  },
+  "question": "Un faux conseiller bancaire m'a fait valider un achat par carte et je lui ai donné mon mot de passe. Que dois-je faire et sur quelle plateforme signaler la fraude ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Classifieur indisponible",
+    "detail": "Seules les règles locales sont appliquées."
+   },
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Choisit ses recherches",
+    "detail": "Documents Agent"
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Délègue à Documents Agent",
+    "detail": "Récit d'une affaire de faux conseiller bancaire, mécanisme de la fraude, conseils aux victimes pour sécuriser leurs comptes et plateformes de signalement en France en 2026."
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Appelle rechercher_documents",
+    "detail": "fraude au faux conseiller bancaire"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "5 résultat(s)",
+    "detail": "Fraude au faux conseiller bancaire"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Rend compte",
+    "detail": "L’affaire de faux conseiller bancaire consiste en un escroc qui se fait passer pour un agent du service anti‑fraude d’une banque, usurpe parfois le numéro de téléphone de la banque et prétend avoir détecté des opérations suspectes sur le compte de la victime ; il lui demande alors de communiquer les codes reçus par SMS ou d’approuver des actions sur l’application bancaire, ce qui lui permet de valider des virements ou achats frauduleux [1].  \nLe mécanisme repose sur l’usurpation d’identité, le phishing ou le piratage de données personnelles (identité, coordonnées, mots de passe) pour obtenir les informations nécessaires à la fraude [1].  \nLes victimes sont invitées à ne jamais communiquer leur mot de passe, leurs codes de confirmation ou à effectuer des actions sur l’application bancaire à la demande d’un « conseiller », à mettre à jour régulièrement leurs appareils, à n’installer que des logiciels provenant de sources officielles et à utiliser un antivirus [2].  \nEn cas de suspicion, il faut immédiatement signaler les faits sur la plateforme **Perceval**, déposer plainte auprès du commissariat ou de la brigade de gendarmerie (ou par écrit au procureur de la République) et réaliser un scan antivirus complet de ses appareils [5].  \nPour obtenir des conseils supplémentaires et signaler l’escroquerie, il est possible de contacter le service **Info‑Escroqueries** au 0 805 805 817 (appel gratuit) [5].  "
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Correction demandée",
+    "detail": "Les conseils « bloquez la carte et changez le mot de passe » ne sont pas dans la source [1], et « contactez votre banque pour annuler l’achat et demander le remplacement de la carte » n’est pas dans la source [2]. Il faut corriger ces citations ou retirer ces conseils non étayés, et ajouter l’analyse antivirale complète prévue par [5]. La mention « site du ministère de l’Intérieur » n’est pas non plus dans [5]."
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Choisit ses recherches",
+    "detail": "Documents Agent"
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Délègue à Documents Agent",
+    "detail": "Conseils aux victimes d'un faux conseiller bancaire : comment bloquer la carte, changer le mot de passe, contacter la banque pour annuler l'achat, remplacer la carte, réaliser un scan antivirus complet, et plateformes de signalement (Perceval, Info‑Escroqueries) en France en 2026."
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Appelle rechercher_documents",
+    "detail": "conseils victimes faux conseiller bancaire bloquer carte changer mot de passe contacter banque annuler achat remplacer carte scan antivirus plateformes signalement Perceval Info‑Escroqueries 2026"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "5 résultat(s)",
+    "detail": "Fraude au faux conseiller bancaire"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Rend compte",
+    "detail": "- Faites opposition à votre carte bancaire sans délai et changez immédiatement le mot de passe de votre compte en ligne si vous pensez que les escrocs y ont eu accès [6].  \n- Alertez votre banque par vos moyens habituels (numéro officiel, agence) pour signaler les opérations frauduleuses et demander l’annulation de l’achat [6].  \n- Conservez toutes les preuves (SMS, e‑mails, relevés) et déposez une plainte auprès du commissariat ou de la gendarmerie [5].  \n- Réalisez un scan antivirus complet de tous vos appareils afin de détecter d’éventuelles infections à l’origine de la fraude [5].  \n- Signalez les faits sur la plateforme Perceval et contactez le service gratuit Info‑Escroqueries (0 805 805 817) pour obtenir des conseils supplémentaires [5][6]."
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Réponse validée",
+    "detail": ""
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q5",
+  "categorie": "Documents",
+  "systeme": "multi",
+  "exactitude": 0.75,
+  "type": "fin",
+  "reponse": "Bloquez immédiatement votre carte, faites opposition, changez le mot de passe de votre compte en ligne et alertez votre banque pour annuler les opérations frauduleuses [12]. Conservez toutes les preuves (SMS, e‑mails, relevés, numéros de téléphone) à remettre aux autorités [12]. Signalez l’incident sur la plateforme officielle PERCEVAL, dédiée aux fraudes liées aux cartes bancaires [12]. En cas d’urgence, appelez le 17 (police) ou le 112 (gendarmerie) [9].",
+  "statut": "repondu",
+  "verifiee": true,
+  "sources": [
+   {
+    "numero": 9,
+    "type": "web",
+    "titre": "internet-signalement.gouv.fr - Portail officiel de ...",
+    "detail": "www.internet-signalement.gouv.fr",
+    "contenu": "Dans tous les cas d'urgence, nous vous remercions de bien vouloir composer le 17 (depuis un téléphone fixe) ou le 112 (depuis un téléphone portable).",
+    "lien": "https://www.internet-signalement.gouv.fr/PharosS1/"
+   },
+   {
+    "numero": 12,
+    "type": "document",
+    "titre": "Fraude au faux conseiller bancaire",
+    "detail": "p. 1, Si vous êtes victime",
+    "contenu": "MÉFIEZ-VOUS DES APPELS OU MESSAGES (SMS...) ALARMANTS qui vous informent d'opérations frauduleuses sur vos comptes et vérifiez l'information par vous-même en contactant votre banque par vos moyens habituels.\nNE FOURNISSEZ JAMAIS DE MOTS DE PASSE, DE CODES ET NE VALIDEZ EN AUCUN CAS DES OPÉRATIONS DONT VOUS N'ÊTES PAS À L'ORIGINE même sous prétexte de les annuler.\nFAITES OPPOSITION À VOTRE CARTE BANCAIRE SANS DÉLAI ET CHANGEZ LE MOT DE PASSE DE VOTRE COMPTE BANCAIRE EN LIGNE si les escrocs y ont accédé ou si vous le soupçonnez.\nALERTEZ VOTRE BANQUE des opérations frauduleuses identifiées pour en demander l'annulation.\nCONSERVEZ LES PREUVES (numéros de téléphone, messages ou mails reçus, ordres de virement, relevés de paiements, etc.).\nSi la fraude porte sur votre carte bancaire, SIGNALEZ LES FAITS SUR LA PLATEFORME PERCEVAL.",
+    "lien": "/corpus/faux_conseiller_bancaire.pdf#page=1"
+   }
+  ],
+  "mesures": {
+   "duree": 36.63,
+   "attente": 21.0,
+   "appels_llm": 11,
+   "tokens_entree": 12869,
+   "tokens_sortie": 2578
+  },
+  "question": "Un faux conseiller bancaire m'a fait valider un achat par carte et je lui ai donné mon mot de passe. Que dois-je faire et sur quelle plateforme signaler la fraude ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Classifieur indisponible",
+    "detail": "Seules les règles locales sont appliquées."
+   },
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Choisit ses recherches",
+    "detail": "Web Agent"
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Délègue à Web Agent",
+    "detail": "Rechercher les plateformes françaises actuelles en 2026 où l'on peut signaler une fraude bancaire ou un faux conseiller bancaire, notamment les sites officiels comme PHAROS, la plateforme Signal-Arnaques, le site de la Banque de France, et les contacts de la police ou gendarmerie."
+   },
+   {
+    "type": "etape",
+    "acteur": "Web Agent",
+    "action": "Appelle rechercher_web",
+    "detail": "2026 plateforme signaler fraude bancaire France PHAROS Signal-Arnaques Banque de France signaler arnaque bancaire site officiel"
+   },
+   {
+    "type": "etape",
+    "acteur": "Web Agent",
+    "action": "5 résultat(s)",
+    "detail": "internet-signalement.gouv.fr - Accueil ; Fraudes et arnaques - Aide et FAQ | Banque de France ; Comment signaler une arnaque en ligne sur Pharos : procédure ; Pharos se modernise | Ma Sécurité ; Arnaques sur internet (THESEE, Pharos ...) | Service Public"
+   },
+   {
+    "type": "etape",
+    "acteur": "Web Agent",
+    "action": "Appelle rechercher_web",
+    "detail": "site:internet-signalement.gouv.fr signaler fraude bancaire"
+   },
+   {
+    "type": "etape",
+    "acteur": "Web Agent",
+    "action": "4 résultat(s)",
+    "detail": "internet-signalement.gouv.fr - Accueil ; internet-signalement.gouv.fr ; internet-signalement.gouv.fr - Contenu ; internet-signalement.gouv.fr - Portail officiel de ..."
+   },
+   {
+    "type": "etape",
+    "acteur": "Web Agent",
+    "action": "Rend compte",
+    "detail": "En 2026, les victimes de fraude bancaire ou d’un faux conseiller bancaire peuvent signaler l’incident :  \n\n- sur la plateforme officielle PHAROS (internet‑signalement.gouv.fr), qui dirige les signalements vers le dispositif THESEE dédié aux e‑escroqueries [1][4];  \n- via le site de la Banque de France, qui propose une rubrique « Fraudes et arnaques » avec les démarches à suivre [2];  \n- en contactant les forces de l’ordre : le 17 depuis un fixe ou le 112 depuis un mobile en cas d’urgence [9].  \n\n(Le service Signal‑Arnaques, géré par la DGCCRF, reste également disponible, mais aucune source n’a été trouvée dans les résultats de recherche.)"
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Choisit ses recherches",
+    "detail": "Documents Agent"
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Délègue à Documents Agent",
+    "detail": "Fournir les conseils aux victimes d’un faux conseiller bancaire, notamment les actions à entreprendre immédiatement (bloquer carte, changer mot de passe, alerter la banque) et les démarches de signalement."
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Appelle rechercher_documents",
+    "detail": "conseils aux victimes d'un faux conseiller bancaire actions à entreprendre immédiatement bloquer carte changer mot de passe alerter la banque démarches de signalement"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "5 résultat(s)",
+    "detail": "Fraude au faux conseiller bancaire"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Rend compte",
+    "detail": "En cas de suspicion d’un faux conseiller bancaire, il faut immédiatement : faire opposition à votre carte bancaire, changer le mot de passe de votre compte en ligne et alerter votre banque pour demander l’annulation des opérations frauduleuses [12]. Conservez toutes les preuves (numéros de téléphone, SMS, e‑mails, ordres de virement, relevés) afin de les fournir aux autorités [12]. Signalez la fraude sur la plateforme officielle Perceval [12]. Enfin, ne communiquez jamais de mots de passe, codes ou validations d’opérations que vous n’avez pas initiées [12]."
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Correction demandée",
+    "detail": "La source [12] indique explicitement que, si la fraude porte sur la carte bancaire, il faut signaler les faits sur la plateforme PERCEVAL : c'est cette plateforme qu'il faut citer pour l'achat par carte, et non PHAROS/THESEE. Par ailleurs, la source [2] ne mentionne pas de rubrique de signalement à la Banque de France (elle déconseille seulement de répondre aux escrocs), donc l'affirmation sur ce point n'est pas appuyée."
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Réponse validée",
+    "detail": ""
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 1
+ },
+ {
+  "id": "Q5",
+  "categorie": "Documents",
+  "systeme": "unique",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "Vous devez immédiatement : faire opposition à votre carte, changer le mot de passe de votre compte en ligne, alerter votre banque et conserver toutes les preuves (messages, appels, relevés) ; puis déposer plainte auprès des forces de l’ordre et signaler la fraude sur la plateforme PERCEVAL [2][5].",
+  "statut": "repondu",
+  "verifiee": true,
+  "sources": [
+   {
+    "numero": 2,
+    "type": "document",
+    "titre": "Fraude au faux conseiller bancaire",
+    "detail": "p. 1, Si vous êtes victime",
+    "contenu": "Si la fraude porte sur votre carte bancaire, SIGNALEZ LES FAITS SUR LA PLATEFORME PERCEVAL.\nDÉPOSEZ PLAINTE au commissariat de police ou à la brigade de gendarmerie ou encore par écrit au procureur de la République du tribunal judiciaire dont vous dépendez en fournissant toutes les preuves en votre possession.\nRÉALISEZ UNE ANALYSE (SCAN) ANTIVIRALE COMPLÈTE DE VOS APPAREILS pour rechercher d'éventuelles infections qui auraient pu être à l'origine de la fraude.\nPour plus de conseils, CONTACTEZ INFO ESCROQUERIES au 0 805 805 817 (appel et service gratuits).",
+    "lien": "/corpus/faux_conseiller_bancaire.pdf#page=1"
+   },
+   {
+    "numero": 5,
+    "type": "document",
+    "titre": "Fraude au faux conseiller bancaire",
+    "detail": "p. 1, Si vous êtes victime",
+    "contenu": "MÉFIEZ-VOUS DES APPELS OU MESSAGES (SMS...) ALARMANTS qui vous informent d'opérations frauduleuses sur vos comptes et vérifiez l'information par vous-même en contactant votre banque par vos moyens habituels.\nNE FOURNISSEZ JAMAIS DE MOTS DE PASSE, DE CODES ET NE VALIDEZ EN AUCUN CAS DES OPÉRATIONS DONT VOUS N'ÊTES PAS À L'ORIGINE même sous prétexte de les annuler.\nFAITES OPPOSITION À VOTRE CARTE BANCAIRE SANS DÉLAI ET CHANGEZ LE MOT DE PASSE DE VOTRE COMPTE BANCAIRE EN LIGNE si les escrocs y ont accédé ou si vous le soupçonnez.\nALERTEZ VOTRE BANQUE des opérations frauduleuses identifiées pour en demander l'annulation.\nCONSERVEZ LES PREUVES (numéros de téléphone, messages ou mails reçus, ordres de virement, relevés de paiements, etc.).\nSi la fraude porte sur votre carte bancaire, SIGNALEZ LES FAITS SUR LA PLATEFORME PERCEVAL.",
+    "lien": "/corpus/faux_conseiller_bancaire.pdf#page=1"
+   }
+  ],
+  "mesures": {
+   "duree": 24.21,
+   "attente": 42.0,
+   "appels_llm": 3,
+   "tokens_entree": 4642,
+   "tokens_sortie": 1297
+  },
+  "question": "Un faux conseiller bancaire m'a fait valider un achat par carte et je lui ai donné mon mot de passe. Que dois-je faire et sur quelle plateforme signaler la fraude ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Classifieur indisponible",
+    "detail": "Seules les règles locales sont appliquées."
+   },
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Choisit ses recherches",
+    "detail": "rechercher_documents"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Appelle rechercher_documents",
+    "detail": "fraude au faux conseiller bancaire conseils victimes"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "5 résultat(s)",
+    "detail": "Fraude au faux conseiller bancaire"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Réponse validée",
+    "detail": ""
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q2",
+  "categorie": "Documents",
+  "systeme": "classique",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "Le numéro gratuit à appeler est le 0 805 805 817 pour être conseillé en cas d’hameçonnage [1].",
+  "statut": "repondu",
+  "verifiee": false,
+  "sources": [
+   {
+    "numero": 1,
+    "type": "document",
+    "titre": "L'hameçonnage (phishing)",
+    "detail": "p. 1, Si vous êtes victime",
+    "contenu": "Vous pouvez également SIGNALER UNE ADRESSE DE SITE D'HAMEÇONNAGE À PHISHING INITIATIVE (PHISHING-INITIATIVE.FR) qui en fera fermer l'accès.\nEn fonction du préjudice subi (débits frauduleux, usurpation d'identité…) DÉPOSEZ PLAINTE au commissariat de police ou à la gendarmerie ou écrivez au procureur de la République dont vous dépendez en fournissant toutes les preuves en votre possession.\nPour être conseillé en cas d'hameçonnage, contactez INFO ESCROQUERIES AU 0 805 805 817 (numéro gratuit).",
+    "lien": "/corpus/hameconnage.pdf#page=1"
+   }
+  ],
+  "mesures": {
+   "duree": 3.15,
+   "attente": 0.0,
+   "appels_llm": 1,
+   "tokens_entree": 1215,
+   "tokens_sortie": 121
+  },
+  "question": "Quel numéro appeler pour être conseillé en cas d'hameçonnage ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Classic RAG",
+    "action": "Recherche dans les documents",
+    "detail": "5 chunks"
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q2",
+  "categorie": "Documents",
+  "systeme": "multi_documents",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "Le numéro gratuit à appeler pour être conseillé en cas d’hameçonnage est le 0 805 805 817 (service « Info Escroqueries ») [1].",
+  "statut": "repondu",
+  "verifiee": true,
+  "sources": [
+   {
+    "numero": 1,
+    "type": "document",
+    "titre": "L'hameçonnage (phishing)",
+    "detail": "p. 1, Si vous êtes victime",
+    "contenu": "Vous pouvez également SIGNALER UNE ADRESSE DE SITE D'HAMEÇONNAGE À PHISHING INITIATIVE (PHISHING-INITIATIVE.FR) qui en fera fermer l'accès.\nEn fonction du préjudice subi (débits frauduleux, usurpation d'identité…) DÉPOSEZ PLAINTE au commissariat de police ou à la gendarmerie ou écrivez au procureur de la République dont vous dépendez en fournissant toutes les preuves en votre possession.\nPour être conseillé en cas d'hameçonnage, contactez INFO ESCROQUERIES AU 0 805 805 817 (numéro gratuit).",
+    "lien": "/corpus/hameconnage.pdf#page=1"
+   }
+  ],
+  "mesures": {
+   "duree": 7.46,
+   "attente": 0.0,
+   "appels_llm": 5,
+   "tokens_entree": 4358,
+   "tokens_sortie": 500
+  },
+  "question": "Quel numéro appeler pour être conseillé en cas d'hameçonnage ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Classifieur indisponible",
+    "detail": "Seules les règles locales sont appliquées."
+   },
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Choisit ses recherches",
+    "detail": "Documents Agent"
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Délègue à Documents Agent",
+    "detail": "Quel est le numéro à appeler pour être conseillé en cas d'hameçonnage ?"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Appelle rechercher_documents",
+    "detail": "numéro à appeler conseillé hameçonnage numéro d'assistance phishing"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "5 résultat(s)",
+    "detail": "L'hameçonnage (phishing)"
+   },
+   {
+    "type": "etape",
+    "acteur": "Documents Agent",
+    "action": "Rend compte",
+    "detail": "Le numéro gratuit à appeler pour être conseillé en cas d’hameçonnage est le 0 805 805 817 (service « Info Escroqueries ») [1]."
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Réponse validée",
+    "detail": ""
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 0
+ },
+ {
+  "id": "Q2",
+  "categorie": "Documents",
+  "systeme": "multi",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "Le numéro officiel à appeler en France pour être conseillé en cas d’hameçonnage est le 0 805 805 817 (ligne « Info‑Escroqueries », gratuite, disponible en semaine de 9 h à 18 h 30) [5].",
+  "statut": "repondu",
+  "verifiee": true,
+  "sources": [
+   {
+    "numero": 5,
+    "type": "web",
+    "titre": "Comment signaler un mail de phishing ou d’hameçonnage ? - Assistance aux victimes de cybermalveillance",
+    "detail": "",
+    "contenu": "July 8, 2026 - En cas d’hameçonnage, vous pouvez contacter le service Info Escroqueries du ministère de l’Intérieur au 0 805 805 817 (appel et service…",
+    "lien": "/go/v1/Acz19BUyELkday5iQAGWqU_FDZKspbzV3x5sC4DlhPuDfCRZZZ0Z0FyzMRQ8BhILhdkCsBmr_xU03ACP5AmGklATzdma6mJbVXlTS-TZ3nQrWATow50Mf1MluG_9fa29J4t3Lqg86yMOa1j7xPuFymHKhVyS_9ER5nNLqhh_eV3knzgkLHUq5u2eDqrsrb5RrI6g9oSd3Z0d1gf5IJlrHZbkjGdQ4gy0me5NzOiZ05Mzqig3UQ25cp9H2cvx3fAkslAYImVXPsrBjh1TkezNaFM8jQNgF0BvvAU"
+   }
+  ],
+  "mesures": {
+   "duree": 21.05,
+   "attente": 21.0,
+   "appels_llm": 6,
+   "tokens_entree": 4820,
+   "tokens_sortie": 1204
+  },
+  "question": "Quel numéro appeler pour être conseillé en cas d'hameçonnage ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Classifieur indisponible",
+    "detail": "Seules les règles locales sont appliquées."
+   },
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Choisit ses recherches",
+    "detail": "Web Agent"
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Délègue à Web Agent",
+    "detail": "Rechercher le numéro de téléphone à appeler en France pour être conseillé en cas d'hameçonnage (phishing), incluant les services officiels comme le 3114, le 0800 805 805, ou tout autre numéro d'assistance aux victimes d'escroqueries."
+   },
+   {
+    "type": "etape",
+    "acteur": "Web Agent",
+    "action": "Appelle rechercher_web",
+    "detail": "numéro téléphone France conseil phishing 3114 0800 805 805 assistance victimes escroqueries"
+   },
+   {
+    "type": "etape",
+    "acteur": "Web Agent",
+    "action": "5 résultat(s)",
+    "detail": "Info-Escroqueries, la plate-forme pour signaler les escroqueries sur Internet | police nationale ; Que faire en cas de phishing ou hameçonnage ? - Assistance aux victimes de cybermalveillance ; L’escroquerie à la fausse commande - Assistance aux victimes de cybermalveillance ; L’hameçonnage au faux numéro d’opposition bancaire - Assistance aux victimes de cybermalveillance ; Comment signaler un mail de phishing ou d’hameçonnage ? - Assistance aux victimes de cybermalveillance"
+   },
+   {
+    "type": "etape",
+    "acteur": "Web Agent",
+    "action": "Appelle rechercher_web",
+    "detail": "3114 phishing France numéro conseil"
+   },
+   {
+    "type": "etape",
+    "acteur": "Web Agent",
+    "action": "Aucun résultat",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Web Agent",
+    "action": "Rend compte",
+    "detail": "Le service officiel « Info‑Escroqueries » du ministère de l’Intérieur propose une ligne d’assistance gratuite pour les victimes d’hameçonnage : 0 805 805 817 (appel gratuit, disponible de 9 h à 18 h 30, du lundi au vendredi) [5]. Aucun autre numéro d’assistance (tel que le 3114 ou le 0800 805 805) n’est mentionné dans les sources consultées."
+   },
+   {
+    "type": "etape",
+    "acteur": "Orchestrator",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Réponse validée",
+    "detail": ""
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 3
+ },
+ {
+  "id": "Q2",
+  "categorie": "Documents",
+  "systeme": "unique",
+  "exactitude": 1.0,
+  "type": "fin",
+  "reponse": "Pour être conseillé en cas d’hameçonnage, appelez le numéro gratuit : 0 805 805 817 [1].",
+  "statut": "repondu",
+  "verifiee": true,
+  "sources": [
+   {
+    "numero": 1,
+    "type": "document",
+    "titre": "L'hameçonnage (phishing)",
+    "detail": "p. 1, Si vous êtes victime",
+    "contenu": "Vous pouvez également SIGNALER UNE ADRESSE DE SITE D'HAMEÇONNAGE À PHISHING INITIATIVE (PHISHING-INITIATIVE.FR) qui en fera fermer l'accès.\nEn fonction du préjudice subi (débits frauduleux, usurpation d'identité…) DÉPOSEZ PLAINTE au commissariat de police ou à la gendarmerie ou écrivez au procureur de la République dont vous dépendez en fournissant toutes les preuves en votre possession.\nPour être conseillé en cas d'hameçonnage, contactez INFO ESCROQUERIES AU 0 805 805 817 (numéro gratuit).",
+    "lien": "/corpus/hameconnage.pdf#page=1"
+   }
+  ],
+  "mesures": {
+   "duree": 7.83,
+   "attente": 0.0,
+   "appels_llm": 3,
+   "tokens_entree": 4604,
+   "tokens_sortie": 326
+  },
+  "question": "Quel numéro appeler pour être conseillé en cas d'hameçonnage ?",
+  "etapes": [
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Classifieur indisponible",
+    "detail": "Seules les règles locales sont appliquées."
+   },
+   {
+    "type": "etape",
+    "acteur": "Guardrails",
+    "action": "Question acceptée",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Choisit ses recherches",
+    "detail": "rechercher_documents"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Appelle rechercher_documents",
+    "detail": "numéro à appeler en cas d'hameçonnage conseil"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "5 résultat(s)",
+    "detail": "L'hameçonnage (phishing) ; Fraude au faux conseiller bancaire"
+   },
+   {
+    "type": "etape",
+    "acteur": "Single Agent",
+    "action": "Rédige une réponse",
+    "detail": ""
+   },
+   {
+    "type": "etape",
+    "acteur": "Reflection",
+    "action": "Réponse validée",
+    "detail": ""
+   }
+  ],
+  "pertinence": 5,
+  "hallucinations": 0
+ }
+]
